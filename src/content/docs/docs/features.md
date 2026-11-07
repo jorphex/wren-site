@@ -10,9 +10,9 @@ This page explains Wren's product boundary. It does not replace the exact protoc
 
 :::caution[Security status]
 
-Wren `0.1.11` and Wren Companion `0.1.3` are published releases. Wren has no independent security audit. Linux x64 is the qualified desktop target. Windows x64 is an unsigned, unqualified preview. macOS x64 and arm64 are ad-hoc signed, unnotarized, and unqualified previews. Use test accounts with no valuable assets until you have evaluated the releases for yourself.
+Wren `0.1.12` and Wren Companion `0.1.3` are published releases. Wren has no independent security audit. Linux x64 is the qualified desktop target. Windows x64 is an unsigned, unqualified preview. macOS x64 and arm64 are ad-hoc signed, unnotarized, and unqualified previews. Use test accounts with no valuable assets until you have evaluated the releases for yourself.
 
-Check the [Wren 0.1.11 release](https://github.com/jorphex/wren/releases/tag/v0.1.11) and [Companion 0.1.3 release](https://github.com/jorphex/wren-companion/releases/tag/v0.1.3) for the artifacts, checksums, compatibility metadata, and source-bound attestations.
+Check the [Wren 0.1.12 release](https://github.com/jorphex/wren/releases/tag/v0.1.12) and [Companion 0.1.3 release](https://github.com/jorphex/wren-companion/releases/tag/v0.1.3) for the artifacts, checksums, compatibility metadata, and source-bound attestations.
 
 :::
 
@@ -38,6 +38,10 @@ Simulation is evidence from a configured RPC. It is not a guarantee of execution
 Support depends on the request and signer. Wren rejects unsupported transaction types and fields instead of silently rewriting them. Type-3 blob transactions are unsupported. EIP-5792 calls are sequential and non-atomic. Permit and SIWE support is review and consent support; Wren does not authenticate a web session or execute a permit contract for you.
 
 Permit reviews show the account, token, amount, network, spender, expiry, and signature type. Token approval reviews keep the requested, custom, unlimited, and revoke choices with the resulting allowance. The editor stays open while Wren refreshes the review. Approval and permit editors show **Your balance**. **Use balance** sets a custom allowance with full token precision. Wallet privacy hides the balance and disables this shortcut. Select **Retry** if the balance cannot be read. Transaction reviews group the decoded action, estimated asset changes, editable fees and nonces, contract data, and signer action. A failed background refresh does not replace a usable review result. Wallet Calls reviews show the starting nonce, maximum batch fee, and transaction fee controls.
+
+Signing reviews keep the action, account, fee, and permissions together. Required confirmations have a separate review. If the request changes, Wren requires new token-access consent. Compatible RPC traces can provide token-event previews.
+
+The account **Approvals** list can check and revoke locally observed ERC-20 allowances. See [Manage token approvals](/docs/use-wren/accounts/#manage-token-approvals) for coverage limits.
 
 See [How Wren protects approvals](https://github.com/jorphex/wren/blob/main/THREAT_MODEL.md), [RPC compatibility](https://github.com/jorphex/wren/blob/main/RPC_COMPATIBILITY.md), and [supported standards](https://github.com/jorphex/wren/blob/main/SUPPORTED_EIPS.md) for the exact method boundary.
 
@@ -73,7 +77,7 @@ Companion shows **Wren is unavailable** when it cannot reach the desktop. It sho
 
 Do not bypass an update warning. Use **Reset pairing** only when you expect the identity change. Then compare a new code.
 
-Companion `0.1.3` needs Wren `0.1.11` or a later compatible build. Update the extension separately. Both browser stores currently list `0.1.2`, which remains compatible with Wren `0.1.11`.
+Companion `0.1.3` needs Wren `0.1.11` or a later compatible build. Update the extension separately. Both browser stores now offer Companion `0.1.3`.
 
 Chrome and Brave can install Companion from the [Chrome Web Store](https://chromewebstore.google.com/detail/wren-companion/ifimccfajfbgligbhcgfapdagpnfkbhn). Firefox users can install Companion from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/wren-companion/). Verified Chrome and Firefox archives remain available from the [Companion release](https://github.com/jorphex/wren-companion/releases/tag/v0.1.3). The packages are not interchangeable. Companion has no telemetry or remote code. Read the Companion [security policy](https://github.com/jorphex/wren-companion/blob/main/SECURITY.md) and [privacy policy](https://github.com/jorphex/wren-companion/blob/main/PRIVACY.md) for its browser boundary.
 

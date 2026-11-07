@@ -16,22 +16,25 @@ Simulation, decoded labels, and guardrails provide review evidence. They do not 
 
 ## Current releases
 
-Wren `0.1.11` and Wren Companion `0.1.3` were released October 1, 2026.
+Wren `0.1.12` was released November 7, 2026. Companion `0.1.3` was released October 1, 2026.
 
-Use Companion `0.1.3` with Wren `0.1.11` or a later compatible desktop build. Install the desktop update first. Companion `0.1.2` remains compatible with Wren `0.1.11`.
+Use Companion `0.1.3` with Wren `0.1.11` or a later compatible desktop build. Install the desktop update first. Companion `0.1.2` also works with Wren `0.1.12`.
 
-### Wren 0.1.11
+### Wren 0.1.12
 
-Wren `0.1.11` improves startup, wallet recovery, and signing.
+Wren `0.1.12` adds token approval management and clearer signing reviews.
 
-- Starts when saved RPC latency is invalid and keeps wallet and network settings.
-- Recovers failed or unresponsive wallet views.
-- Limits transaction-check time and ignores late replies after cancellation.
-- Prevents repeated **Sign** clicks during signer checks. Shows **Submitting** when sending starts.
-- Uses an enabled network for new site connections.
-- Updates Trezor USB support to Connect 10. Safe 7 signing, cancellation, and reconnect passed user testing on Linux. Model One has also been tested with Connect 10.
+- Adds **Approvals** below the account balance card. Check observed ERC-20 allowances and review a revocation. Earlier approvals, NFT approvals, and signed permits are not included.
+- Groups signing reviews around the action, account, fee, and permissions. Keeps **Sign** visible and technical details available.
+- Shows spender names and readable token amounts when matching metadata is available. Full contract addresses remain visible.
+- Requires new token-access consent when the reviewed request changes. Call batches include unlimited token and NFT operator approvals.
+- Adds token-event previews from compatible RPC traces. Improves Lattice request preparation and balance reads.
+- Supports flat Hyperliquid agent-approval messages. Rejects unsupported nested namespaced structs before signing.
+- Keeps private-key creation under **Advanced** and ends pending Trezor requests when the bridge closes.
 
-[Download Wren 0.1.11](https://github.com/jorphex/wren/releases/tag/v0.1.11). Verify the selected file against `SHA256SUMS` and its GitHub attestation before installation.
+See [Manage token approvals](/docs/use-wren/accounts/#manage-token-approvals) for list coverage and controls.
+
+[Download Wren 0.1.12](https://github.com/jorphex/wren/releases/tag/v0.1.12). Verify the selected file against `SHA256SUMS` and its GitHub attestation before installation.
 
 ### Wren Companion 0.1.3
 
@@ -44,13 +47,30 @@ Companion `0.1.3` makes site connection retries more reliable.
 
 Transaction and approval requests keep their existing wait behavior. Pairing protocol 3 and permissions are unchanged.
 
-Update the extension separately from Wren. The Chrome Web Store and Firefox Add-ons currently list `0.1.2`, which remains compatible. Use the verified [Companion 0.1.3 release](https://github.com/jorphex/wren-companion/releases/tag/v0.1.3) for the new retry fixes. See [Install and pair Companion](/docs/getting-started/companion/).
+Update the extension separately from Wren. Both browser stores offer Companion `0.1.3`. See [Install and pair Companion](/docs/getting-started/companion/) for store links and verified release archives.
+
+## Wren 0.1.11
+
+Released October 1, 2026.
+
+Wren `0.1.12` supersedes this release.
+
+Wren `0.1.11` improves startup, wallet recovery, and signing.
+
+- Starts when saved RPC latency is invalid and keeps wallet and network settings.
+- Recovers failed or unresponsive wallet views.
+- Limits transaction-check time and ignores late replies after cancellation.
+- Prevents repeated **Sign** clicks during signer checks. Shows **Submitting** when sending starts.
+- Uses an enabled network for new site connections.
+- Updates Trezor USB support to Connect 10. Safe 7 signing, cancellation, and reconnect passed user testing on Linux. Model One has also been tested with Connect 10.
+
+[Download Wren 0.1.11](https://github.com/jorphex/wren/releases/tag/v0.1.11). Verify the selected file against `SHA256SUMS` and its GitHub attestation before installation.
 
 ## Wren 0.1.10
 
 Released September 23, 2026.
 
-Wren `0.1.11` supersedes this release.
+Wren `0.1.12` supersedes this release.
 
 Wren `0.1.10` adds activity from outside Wren and direct Firefox Companion installation links.
 
@@ -85,7 +105,7 @@ Wren Companion `0.1.2` improves connection reliability on Etherscan, BaseScan, a
 
 Released September 9, 2026.
 
-Wren `0.1.11` supersedes this release.
+Wren `0.1.12` supersedes this release.
 
 Wren `0.1.9` adds token prices and a shortcut to set allowances. It also refines wallet navigation and reduces package size.
 
@@ -102,7 +122,7 @@ Wren `0.1.9` adds token prices and a shortcut to set allowances. It also refines
 
 Released September 5, 2026.
 
-Wren `0.1.11` supersedes this release.
+Wren `0.1.12` supersedes this release.
 
 Wren `0.1.8` uses shorter text and clearer transaction states. Full and compact windows are easier to read and use.
 
@@ -120,7 +140,7 @@ Wren `0.1.8` uses shorter text and clearer transaction states. Full and compact 
 
 Released September 4, 2026.
 
-Wren `0.1.11` supersedes this release.
+Wren `0.1.12` supersedes this release.
 
 Wren `0.1.7` keeps transaction reviews stable during background updates. It also improves token approval changes and contract source verification.
 
@@ -138,7 +158,7 @@ Wren `0.1.7` keeps transaction reviews stable during background updates. It also
 
 Released September 3, 2026.
 
-Wren `0.1.11` supersedes this release.
+Wren `0.1.12` supersedes this release.
 
 Wren `0.1.6` makes transaction reviews clearer and restores direct access to locked accounts.
 
@@ -158,7 +178,7 @@ Wren `0.1.6` makes transaction reviews clearer and restores direct access to loc
 
 Released August 31, 2026.
 
-Wren `0.1.11` supersedes this release.
+Wren `0.1.12` supersedes this release.
 
 Wren `0.1.5` improves Activity, Control Center, wallet, and request-review workflows.
 
@@ -177,7 +197,7 @@ Wren `0.1.5` improves Activity, Control Center, wallet, and request-review workf
 
 Released August 24, 2026.
 
-Wren `0.1.11` supersedes this release.
+Wren `0.1.12` supersedes this release.
 
 Wren `0.1.4` is an urgent transaction-reliability release for Base and other recognized OP Stack networks.
 
@@ -196,7 +216,7 @@ Wren `0.1.4` is an urgent transaction-reliability release for Base and other rec
 
 Released August 22, 2026.
 
-Wren `0.1.11` supersedes this release. Upgrade before you retry an OP Stack Send that remains at **Funding check unavailable**.
+Wren `0.1.12` supersedes this release. Upgrade before you retry an OP Stack Send that remains at **Funding check unavailable**.
 
 Wren `0.1.3` adds local wallet creation and contract tools. It also makes transactions, browser connections, permissions, and restart recovery clearer and more reliable.
 

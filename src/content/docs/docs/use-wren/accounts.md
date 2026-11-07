@@ -10,7 +10,7 @@ Use **Control center** → **Accounts** to add and manage accounts. Wren keeps a
 
 :::caution[Security status]
 
-Wren `0.1.11` has no independent security audit. Use test accounts with no valuable assets while you evaluate it. Review the current [signer and platform support](https://github.com/jorphex/wren/blob/main/HARDWARE_SUPPORT.md) before you rely on a hardware signer.
+Wren `0.1.12` has no independent security audit. Use test accounts with no valuable assets while you evaluate it. Review the current [signer and platform support](https://github.com/jorphex/wren/blob/main/HARDWARE_SUPPORT.md) before you rely on a hardware signer.
 
 :::
 
@@ -30,7 +30,7 @@ Wren currently offers these account types:
 | Hardware devices | **Ledger device** | Connect and unlock the Ledger. Wren then shows its available addresses. |
 | Hardware devices | **Trezor device** | Connect and unlock the Trezor. Wren then shows its available addresses. |
 | Create new | **Recovery phrase** | Create a password, save the 12 words that Wren shows once, and enter the requested words to confirm the backup. |
-| Create new | **Private key** | Create a password, reveal or copy the key that Wren shows once, save it, and enter it again to confirm the backup. |
+| Create new | **Private key** under **Advanced** | Create a password, reveal or copy the key that Wren shows once, save it, and enter it again to confirm the backup. |
 | Import existing | **Recovery phrase** | Enter the **Recovery phrase**, then select **Next**, **Continue**, and **Create** at the password steps. |
 | Import existing | **Private key** | Enter the **Private key**, then select **Next**, **Continue**, and **Create** at the password steps. |
 | Import existing | **Keystore file (JSON)** | Select **Choose keystore JSON file**, enter the keystore password, then complete the password steps. |
@@ -72,6 +72,18 @@ To manage the current account, use the controls next to its address:
 You can also open the account **Settings**, select **Rename account**, and edit **Account name**. A local name stays separate from an ENS name.
 
 Wren may display an ENS name in place of the local name when ENS data is available. Verify the full address before you send or approve a request.
+
+## Manage token approvals
+
+1. Select an account in the wallet.
+2. Open **Approvals** below the balance card and **Receive** / **Send** buttons.
+3. Select **Refresh** to check allowances through the configured RPC.
+4. Select **Revoke** for an allowance you want to remove.
+5. Review and sign the zero-allowance transaction.
+
+The list includes approvals sent through Wren and successful direct ERC-20 approvals found by Activity. It does not include earlier approvals, NFT approvals, or signed permits.
+
+Records stay on this device for up to one year, with a limit of 500. Profile backups exclude these records. **Forget observed approvals** clears the list without changing onchain allowances.
 
 ## Manage app access
 

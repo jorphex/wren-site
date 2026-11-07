@@ -18,12 +18,12 @@ Install Companion from the official Chrome Web Store or Firefox Add-ons listing 
 
 ## Before you begin
 
-- [Install Wren 0.1.11](/docs/getting-started/install/), or a later compatible desktop release, and keep the desktop application running.
+- [Install Wren 0.1.12](/docs/getting-started/install/), or a later compatible desktop release, and keep the desktop application running.
 - Use a current Chrome, Brave, or Firefox browser.
 - Use a disposable browser profile and a test-only wallet account for the first connection.
 - Remove or disable another extension that claims to be Wren; do not pair an archive from an unofficial location.
 
-Companion `0.1.3` needs Wren `0.1.11` or a later compatible build. Update the extension separately from the desktop. Both browser stores currently list `0.1.2`, which remains compatible with Wren `0.1.11`. Use a verified release archive for the `0.1.3` retry fixes.
+Companion `0.1.3` needs Wren `0.1.11` or a later compatible build. Update the extension separately from the desktop. Both browser stores now offer Companion `0.1.3`.
 
 ## Install from the Chrome Web Store
 
@@ -43,7 +43,7 @@ Continue with [Compare the pairing code](#compare-the-pairing-code).
 
 ## Use a release archive
 
-Use a verified release archive for Companion `0.1.3` while the browser stores list an earlier version.
+Use a verified release archive when you need a local installation.
 
 Open the [Wren Companion `v0.1.3` release](https://github.com/jorphex/wren-companion/releases/tag/v0.1.3). Download the package for your browser and the verification files:
 
@@ -65,7 +65,7 @@ On Windows, calculate the same hash in PowerShell:
 
 Use the Firefox filename instead when installing for Firefox. The calculated hash must exactly match the archive's entry in `SHA256SUMS`. Also verify the GitHub artifact attestation.
 
-Check that the compatibility file names Companion `0.1.3` and the archive that you downloaded. It must use protocol 3 and name the official Wren repository, `main` branch, and minimum desktop commit. Wren `0.1.11` satisfies that minimum. Your installed desktop commit must be the listed commit or a later commit on that branch.
+Check that the compatibility file names Companion `0.1.3` and the archive that you downloaded. It must use protocol 3 and name the official Wren repository, `main` branch, and minimum desktop commit. Wren `0.1.12` satisfies that minimum. Your installed desktop commit must be the listed commit or a later commit on that branch.
 
 Stop if the archive, checksum, compatibility metadata, repository, or attested source does not match.
 
