@@ -22,15 +22,16 @@ Use Companion `0.1.3` with Wren `0.1.11` or a later compatible desktop build. In
 
 ### Wren 0.1.12
 
-Wren `0.1.12` adds token approval management and clearer signing reviews.
+Wren `0.1.12` adds token approval management and clearer signing reviews. It also improves balance reads, hardware wallet support, and layout.
 
-- Adds **Approvals** below the account balance card. Check observed ERC-20 allowances and review a revocation. Earlier approvals, NFT approvals, and signed permits are not included.
-- Groups signing reviews around the action, account, fee, and permissions. Keeps **Sign** visible and technical details available.
-- Shows spender names and readable token amounts when matching metadata is available. Full contract addresses remain visible.
-- Requires new token-access consent when the reviewed request changes. Call batches include unlimited token and NFT operator approvals.
-- Adds token-event previews from compatible RPC traces. Improves Lattice request preparation and balance reads.
-- Supports flat Hyperliquid agent-approval messages. Rejects unsupported nested namespaced structs before signing.
-- Keeps private-key creation under **Advanced** and ends pending Trezor requests when the bridge closes.
+- Adds **Approvals** to check observed ERC-20 allowances and review revocations. Earlier approvals, NFT approvals, and signed permits are not included.
+- Keeps the account, fee, and actions together in signing reviews. Raw data and advanced controls remain available.
+- Shows spender names and readable token amounts when metadata is available. Adds token-event previews from supported RPC traces.
+- Requires new token-access consent when the reviewed request changes. Detects unlimited token and NFT operator approvals in batches.
+- Fixes Lattice transaction requests and supports Hyperliquid agent-approval messages.
+- Improves balance reads on networks with RPC limits. Preserves token edits and custom metadata during background scans.
+- Refines account setup, Earn, Settings, and transaction spacing. Keeps private-key creation visible under **Advanced**.
+- Ends pending Trezor requests when the connection closes. Updates Electron, hardware wallet libraries, and other dependencies.
 
 See [Manage token approvals](/docs/use-wren/accounts/#manage-token-approvals) for list coverage and controls.
 
