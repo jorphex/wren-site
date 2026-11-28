@@ -427,7 +427,7 @@ mobile-starlight-toc .dropdown {
 .sl-markdown-content img[src*='wren-request-flow'],
 .sl-markdown-content img[src*='wren-per-app-routes'],
 .sl-markdown-content img[src*='wren-earn-workflow'] {
-  max-width: 420px;
+  max-width: min(100%, 420px);
 }
 
 .sl-markdown-content img[src*='wren-control-center'],

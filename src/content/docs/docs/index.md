@@ -1,68 +1,66 @@
 ---
 title: Wren documentation
-description: Understand Wren desktop, Wren Companion, and the controls that protect account access and signing.
+description: Install Wren, connect browser apps, and manage accounts, networks, and signing.
 sidebar:
   label: Overview
   order: 1
 ---
 
-Wren is a desktop EVM wallet and signing firewall for browser dapps and native applications. Wren desktop keeps account permissions, network routes, request review, signing, and broadcast in one place.
+Wren is a desktop EVM wallet and signing firewall for browser dapps and native apps. It manages account permissions, network routes, request review, signing, and transaction submission.
 
-Wren Companion connects browser dapps to Wren on the same computer. Companion carries browser requests. It is not a wallet or signer. Wren desktop remains responsible for permissions, review, signing, and broadcast.
+Wren Companion connects browser dapps to Wren on the same computer. Companion carries requests. It does not hold wallet keys or sign wallet requests.
 
 :::caution[Security status]
 
-Wren `0.1.13` and Wren Companion `0.1.3` are published releases. Wren has no independent security audit. Linux x64 is the qualified desktop target. Windows x64 is an unsigned, unqualified preview. macOS x64 and arm64 are ad-hoc signed, unnotarized, and unqualified previews. Use test accounts with no valuable assets while you evaluate the releases.
+Wren `0.1.13` and Companion `0.1.3` are published releases. Wren has no independent security audit. Linux x64 is the qualified desktop target. Windows x64 is an unsigned, unqualified preview. macOS x64 and arm64 are ad-hoc signed, unnotarized, and unqualified previews. Use test accounts with no valuable assets while you evaluate Wren.
 
 :::
 
 ## Start with your task
 
-- Read [Wren features and boundaries](/docs/features/) to understand the current product scope.
-- Companion `0.1.3` needs Wren `0.1.11` or later. Update the extension separately. Both browser stores offer Companion `0.1.3`.
-- Read the [release notes](/docs/release-notes/) before you update Wren or Companion.
-- [Install and start Wren](/docs/getting-started/install/) on Linux x64, or evaluate a Windows or macOS preview. Verify the package before you run it.
-- [Complete Wren onboarding](/docs/getting-started/onboarding/) and add a test or watch-only account.
-- [Install and pair Wren Companion](/docs/getting-started/companion/) when you need browser dapps. Compare the six-digit code in Companion and Wren before you accept the pairing request.
-- Use Wren's local provider for a native application that supports it. Companion is not required.
-- [Import a Frame profile](/docs/getting-started/install/#import-a-frame-profile) when you need a one-time private copy of an existing profile. Wren does not read Frame's live profile by default.
+Choose a guide for your next task:
 
-After setup, open **Control center**. You can manage [accounts](/docs/use-wren/accounts/), [networks](/docs/use-wren/networks/), [activity](/docs/use-wren/activity/), [tokens](/docs/use-wren/tokens/), [Earn](/docs/use-wren/earn/), and [settings](/docs/use-wren/settings/).
+- [Read the release notes](/docs/release-notes/) before an update.
+- [Install and start Wren](/docs/getting-started/install/). Verify the package before you run it.
+- [Complete Wren onboarding](/docs/getting-started/onboarding/) with a test or watch-only account.
+- [Install and pair Wren Companion](/docs/getting-started/companion/) for browser dapps. Compare the six-digit pairing code before you accept.
+- [Import a Frame profile](/docs/getting-started/install/#import-a-frame-profile) to copy an existing profile once. Wren does not read Frame's live profile by default.
 
-Review the requesting app, account, network, and request details before you approve them.
+Native apps that support Wren's local provider do not need Companion. Companion `0.1.3` needs Wren `0.1.11` or a later compatible build. Update the extension separately.
+
+After setup, use **Control center** to manage [accounts](/docs/use-wren/accounts/), [networks](/docs/use-wren/networks/), [activity](/docs/use-wren/activity/), [tokens](/docs/use-wren/tokens/), [Earn](/docs/use-wren/earn/), and [settings](/docs/use-wren/settings/).
 
 ## What makes Wren different
 
-- Wren gives browser and native clients one desktop approval surface.
-- Each connected app has its own permitted accounts and network route. Wren has no shared wallet-wide network switch.
-- Wren reviews supported transactions, messages, typed data, permits, and permissions before the signer acts. Simulation and decoded details are evidence. They do not guarantee the result.
-- Wren can create a new encrypted local wallet or import an existing local signer. It also supports hardware and watch-only accounts. A watch-only account can inspect data but cannot sign.
-- Wren can prepare contract deployments and publish checked Solidity or Vyper source for existing contracts and confirmed Wren deployments. Source publication is public and cannot be withdrawn through Wren.
-- Activity rows open detail views. Supported transaction entries can retrieve bounded context from your configured RPC without storing transaction bodies in Activity history.
-- Companion carries browser requests and does not need your recovery phrase, private key, keystore password, or hardware-wallet PIN.
+Browser and native apps use the same desktop review. Each app has its own permitted accounts and network route. There is no wallet-wide network switch.
 
-![Browser dapps reach Wren through Companion. Native apps connect directly. Wren reviews each request before the signer or network acts.](../../../assets/docs/wren-request-flow.svg)
+Wren reviews supported transactions, messages, typed data, permits, and permissions before signing. Simulation and decoded details are evidence, not guarantees.
 
-Read [Wren features and boundaries](/docs/features/) before you rely on a feature or signer.
+Wren supports hardware signers, encrypted local wallets, and watch-only accounts. A watch-only account can inspect data but cannot sign.
+
+![Browser dapps use Companion. Native apps connect directly. Wren reviews requests, asks the signer to sign, and submits approved transactions through the RPC.](../../../assets/docs/wren-request-flow.svg)
+
+Read [Wren features and boundaries](/docs/features/) for contract tools, Activity, privacy, and support limits.
 
 ## Safety baseline
 
-- Download Wren only from the [Wren release page](https://github.com/jorphex/wren/releases).
-- Install Companion for Chrome or Brave from the [Chrome Web Store](https://chromewebstore.google.com/detail/wren-companion/ifimccfajfbgligbhcgfapdagpnfkbhn).
-- Install Companion for Firefox from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/wren-companion/).
-- Use the [Companion release page](https://github.com/jorphex/wren-companion/releases) for a verified local archive.
-- Verify release checksums and GitHub artifact attestations before installation.
-- Enter a recovery phrase or private key only in Wren's account setup. Never enter one in Companion or a dapp page.
-- Export an encrypted Wren profile backup from **Settings** → **Security** → **Recovery**. Test restoration with non-valuable accounts before you rely on the backup.
-- Verify the address on a hardware device when the signer supports address display. Wren's evidence labels are not security certification.
-- Report suspected vulnerabilities through the appropriate repository's [Security policy](https://github.com/jorphex/wren/blob/main/SECURITY.md), not a public issue.
+Use the official [Wren releases](https://github.com/jorphex/wren/releases), [Chrome Web Store listing](https://chromewebstore.google.com/detail/wren-companion/ifimccfajfbgligbhcgfapdagpnfkbhn), or [Firefox Add-ons listing](https://addons.mozilla.org/en-US/firefox/addon/wren-companion/). Verified local extension archives are on the [Companion release page](https://github.com/jorphex/wren-companion/releases).
+
+Before use, complete these checks:
+
+- Verify release checksums and GitHub artifact attestations.
+- Enter recovery phrases and private keys only in Wren's account setup. Never enter them in Companion or a dapp.
+- Review the app, account, network, and request details before approval. Verify hardware-device addresses when the signer supports address display.
+- [Export an encrypted backup](/docs/use-wren/settings/#export-an-encrypted-backup) and test restoration with non-valuable accounts. Keep the backup separate from this computer.
+
+Report suspected vulnerabilities through the [Wren security policy](https://github.com/jorphex/wren/blob/main/SECURITY.md) or [Companion security policy](https://github.com/jorphex/wren-companion/blob/main/SECURITY.md). Do not use a public issue.
 
 ## Authoritative technical details
 
-The product repositories define protocol behavior and qualification evidence:
+The product repositories define protocol behavior and test coverage:
 
 - [Signer and platform support](https://github.com/jorphex/wren/blob/main/HARDWARE_SUPPORT.md)
 - [RPC compatibility](https://github.com/jorphex/wren/blob/main/RPC_COMPATIBILITY.md)
 - [Supported Ethereum standards](https://github.com/jorphex/wren/blob/main/SUPPORTED_EIPS.md)
 - [Advanced execution boundaries](https://github.com/jorphex/wren/blob/main/EXECUTION_BOUNDARIES.md)
-- Companion [security policy](https://github.com/jorphex/wren-companion/blob/main/SECURITY.md) and [privacy policy](https://github.com/jorphex/wren-companion/blob/main/PRIVACY.md)
+- [Companion privacy policy](https://github.com/jorphex/wren-companion/blob/main/PRIVACY.md)

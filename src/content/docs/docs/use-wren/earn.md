@@ -6,15 +6,17 @@ sidebar:
   order: 4
 ---
 
-Earn provides a curated Wren view of selected Yearn vaults. It is a transaction interface, not investment advice. Vaults involve smart-contract, strategy, liquidity, and network risks. A displayed APY or TVL is not a promise of return, execution, liquidity, or safety.
+Earn provides access to selected Yearn vaults. It is a transaction interface, not investment advice. Vaults involve smart-contract, strategy, liquidity, and network risks. A displayed APY or TVL is not a promise of return, execution, liquidity, or safety.
 
 ## Before you begin
+
+Check these requirements before a transaction:
 
 - Enable and connect the network for the vault. Earn supports Ethereum and Base.
 - Select an account with a signer when you want to deposit, withdraw, stake, or manage a cooldown.
 - Keep enough native currency on that network for network fees.
 
-Watch-only accounts can inspect positions but cannot transact. If Wren cannot use the account or network, Earn shows **Select a signing account to transact.**, **Watch-only accounts can inspect positions but cannot transact.**, or a network status message.
+Watch-only accounts can inspect positions but cannot transact. Without a signing account, Earn shows **Select a signing account to transact.** or **Watch-only accounts can inspect positions but cannot transact.**
 
 When a chain is disabled, its status is **Enable this chain in Wren**. When its RPC is not connected, its status is **Wren is not connected to this chain**. Select **Manage networks** in the status message to open network settings.
 
@@ -39,13 +41,15 @@ The current Wren catalog contains these products:
 
 Katana vaults are no longer in Wren Earn. Manage existing Katana positions on the [Yearn website](https://yearn.fi/vaults).
 
-Wren gets vault metadata from Yearn's Kong service. Wren checks the metadata against its local catalog and policy before it enables a deposit. Wren reads balances, vault positions, simulations, and receipts through the configured RPC for each network. Earn does not swap or bridge assets and does not change a dapp's network route.
+Yearn Kong supplies vault metadata. Wren checks it against the local catalog and policy before enabling deposits. Balances, positions, simulations, and receipts come from each network's configured RPC. Earn does not swap assets, bridge assets, or change a dapp's network route.
 
 Cards show **Est. APY**, **Historical APY**, or **Unavailable**, plus **TVL** and a risk label. The values come from current or historical Yearn data. Treat them as third-party data for review only.
 
-If the catalog cannot be refreshed, Earn shows **Showing cached Yearn data. New deposits are disabled; existing positions remain manageable.** or **Showing unavailable Yearn data. New deposits are disabled; existing positions remain manageable.** An unavailable product is withdraw-only when Wren recognizes an existing position.
+When current catalog data is unavailable, Earn disables new deposits. It labels cached or unavailable data. Recognized existing positions remain manageable, but unavailable products are withdraw-only.
 
 ## Deposit into a vault
+
+Every Earn transaction opens Wren's simulation and signer review. A simulation is evidence from the configured RPC. It does not guarantee the result after the transaction is mined.
 
 1. Select a vault card.
 2. Check the network, deposit asset, **Est. APY**, **TVL**, and **Risk**.
@@ -55,19 +59,20 @@ If the catalog cannot be refreshed, Earn shows **Showing cached Yearn data. New 
 6. Enter an amount in the displayed asset, or select **Max**.
 7. Select **Review Deposit**.
 8. Review each Wren request. Check the account, network, target, asset, and amount.
-9. Approve the request in Wren and confirm it with the selected signer.
-10. After a step confirms, select **Resume** to queue the next step.
+9. Approve the request in Wren.
+10. Confirm it with the selected signer.
+11. After the step confirms, select **Resume** to queue the next step.
 
 Some deposit routes need an approval. Wren requests approval for the exact amount. If an existing allowance is non-zero, Wren first shows **Reset existing approval**, then shows **Approve exactly _SYMBOL_**. Review both requests before you confirm them.
 
-Every Earn transaction opens Wren's simulation and signer review. A simulation is evidence from the configured RPC. It does not guarantee the result after the transaction is mined.
-
 ## Withdraw from a vault
+
+The withdrawal form stays hidden when withdrawal is unavailable.
 
 1. Select a vault with **Your position**.
 2. Select the position variant when the vault has more than one.
 3. Select **Withdraw**.
-4. Enter the amount in the displayed asset, or select **Max**. The form stays hidden when withdrawal is unavailable.
+4. Enter the amount in the displayed asset, or select **Max**.
 5. Select **Review Withdraw**.
 6. Review the simulation and signer request.
 7. Confirm the request with the selected signer.
@@ -81,9 +86,11 @@ Locked yvUSD has a cooldown and a withdrawal window. Wren reads the duration and
 
 1. Select **Start locked cooldown**.
 2. Enter the amount to prepare for withdrawal, or select **Max**.
-3. Select **Review Start cooldown** and confirm the request.
-4. Wait until the withdrawal window opens.
-5. Select **Withdraw** and confirm the two-step exit to USDC.
+3. Select **Review Start cooldown**.
+4. Review and confirm the request.
+5. Wait until the withdrawal window opens.
+6. Select **Withdraw**.
+7. Review and confirm both steps of the exit to USDC.
 
 During an active cooldown, **Deposit** opens its amount form. **Cancel cooldown** remains available.
 
@@ -106,8 +113,8 @@ Earn shows each queued action in **Earn activity**. It processes one step at a t
 - Select **Recheck approval** or **Revoke again** when Wren needs a separate allowance check.
 - Select **Close** only when no approval remains to clean up.
 
-Wren does not blindly retry a submitted transaction. If Wren cannot determine whether a request was broadcast after a restart, check the transaction on the network before you replace or retry it.
+Wren does not automatically retry submitted transactions. If Wren cannot determine whether a request was broadcast after a restart, check the transaction on the network before you replace or retry it.
 
-If a signer is unavailable, Wren shows **Signer unavailable**. Check the signer for the account, make the signer ready, and try again. A watch-only account cannot complete an Earn workflow.
+If Earn shows **Signer unavailable**, connect or unlock the account's signer before retrying. Watch-only accounts cannot complete workflows.
 
 For independent verification, use **View on Yearn (external)** and **View vault contract (external)** in the vault details. These links do not change Wren's review requirements.

@@ -1,20 +1,22 @@
-# Documentation asset sources
+# Documentation assets
 
 ## Interface captures
 
-Both screenshots came from Wren commit `a10a9875a45daa0ec20384e996424eb6008aeb7a` on 2026-08-17. The isolated UI qualification harness used deterministic fixtures and blocked network, device, permission, navigation, and popup access.
+Both screenshots show Wren commit `a10a9875a45daa0ec20384e996424eb6008aeb7a`, captured on August 17, 2026. The isolated UI test used fixed fixtures. It blocked network, device, permission, navigation, and popup access.
 
-| Asset | Qualification scenario |
+| Asset | Test scenario |
 | --- | --- |
 | `wren-control-center.png` | `dash-control-center-full-1.5`, cropped after the last control row |
 | `wren-network-editor.png` | `dash-network-editor-full-1` |
 
-The capture command exported its output to `wren-site`. It did not write to the Wren repository.
+The capture wrote to `wren-site`, not the Wren repository. These captures predate the current release. Check the product source before using them to describe new controls.
 
 ## Diagrams
 
-The diagrams are site-owned SVG files. Their visual language follows the Wren site tokens and the Kimi design review in session `session_4887ad7c-5a13-40b0-a844-d581862dc2c7`.
+The site owns these SVG diagrams. They use square nodes, the Wren palette, and a shared type scale. Labels are at least 12px at the authored size. Each diagram has a title, a text description, and page alt text.
 
-- `wren-request-flow.svg` explains the client, transport, desktop authority, signer, and RPC boundary.
-- `wren-per-app-routes.svg` explains separate per-app account permissions and network routes.
-- `wren-earn-workflow.svg` explains explicit review, signer confirmation, resume, and retry behavior.
+- `wren-request-flow.svg` separates request transport, desktop review, signing, and transaction submission. Message signatures do not follow the broadcast path.
+- `wren-per-app-routes.svg` aligns two independent app routes. Each has its own account permission and network.
+- `wren-earn-workflow.svg` shows review, signing, confirmation, and the conditional **Resume** loop. It separates retry before submission from checks after submission.
+
+Diagrams use a 320px viewBox width and fit the article width on small screens. Keep labels inside their nodes and arrows clear of text. Verify changes in the rendered docs at desktop and mobile widths.

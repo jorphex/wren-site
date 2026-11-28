@@ -6,9 +6,7 @@ sidebar:
   order: 5
 ---
 
-Open **Control center** → **Settings** to change Wren desktop behavior, account display, signer paths, connections, recovery, and profile actions.
-
-Select a group to find its controls:
+Open **Control center** → **Settings** to find these groups:
 
 | Group | Controls |
 | --- | --- |
@@ -20,11 +18,9 @@ Select a group to find its controls:
 
 ## Desktop behavior
 
-Use these controls for the desktop window and its notifications.
-
 | Control | Action |
 | --- | --- |
-| **Wallet shortcut** | Select **Edit** to change the shortcut that opens or dismisses Wren. Use **Enable wallet shortcut** to turn it on or off. |
+| **Wallet shortcut** | Select **Edit** to change the shortcut that shows or hides Wren. Use **Enable wallet shortcut** to turn it on or off. |
 | **Interface scale** | Select **100%**, **125%**, or **150%**. Wren can reduce the effective scale to fit the display. |
 | **Auto-hide** | Hide Wren when it loses focus. |
 | **Wallet activity notifications** | Show private updates while Wren is hidden. Wren does not include the app, account, network, amount, address, call data, transaction hash, or delegation details. |
@@ -33,11 +29,11 @@ Use these controls for the desktop window and its notifications.
 | **Wallet side** | Select **Right** or **Left** for the edge that reveals Wren and the side where it appears. |
 | **Display gas in menu bar** | On macOS builds, show the mainnet gas price in the menu bar. macOS is not a qualified release target. |
 
-Wren shows **Wallet activity notifications** only when the operating system supports notifications, Wren is hidden, and the setting is enabled. The updates report confirmed, failed, replaced, or still-pending submitted wallet activity. They also report supported activity from outside Wren. Select a notification to open that activity in Wren.
+Notifications require operating-system support, a hidden Wren window, and an enabled setting. They report confirmed, failed, replaced, or pending submissions and supported activity from outside Wren. Select a notification to open its Activity entry.
 
 ## Accounts and signing
 
-Use these controls when the addresses or signer paths that Wren shows do not match the device configuration you expect.
+These controls change account display and signer paths:
 
 - **Show account name with ENS** shows the local account name when ENS resolves.
 - **Trezor derivation** offers **Standard**, **Legacy**, and **Testnet**.
@@ -52,9 +48,11 @@ After you change a derivation option, check the displayed account and address be
 
 ## Software signers
 
-Wren can add optional operating-system device protection to software signer files on Linux and Windows x64. The signer password remains required. macOS does not support this protection, and software signer files remain protected only by their signer password.
+Linux and Windows x64 offer optional device protection for software signer files. The signer password remains required. macOS provides password protection only.
 
-Use **Settings** → **Security** → **Software signers** to enable, remove, or retry device protection when the operating-system credential store is available. Wren asks for confirmation before removing device protection. Export a current encrypted backup before you change this setting. A protected live profile is bound to its Linux keychain or Windows user. Use an encrypted Wren backup, not a copied live profile, to move signers to another computer or user.
+Before changing device protection, export an encrypted backup. A protected profile depends on its Linux keychain or Windows user. To move signers to another computer or user, restore a backup rather than copying the live profile.
+
+**Security** → **Software signers** offers enable, remove, and retry controls when the operating-system credential store is available. Removal requires confirmation.
 
 ## Browser companions
 
@@ -79,9 +77,16 @@ Revocation removes the local application's access, pending requests, and subscri
 
 The **Etherscan API key** is optional. Wren uses it only for direct Etherscan V2 source publication when Sourcify forwarding is unavailable. Sourcify publication does not require this key.
 
-When operating-system credential protection is available, enter a key containing 16 to 128 letters, numbers, underscores, or hyphens, then select **Save**. Use **Replace** to change a configured key or **Remove** to delete it. Wren does not include the key in profile backups, so you must enter it again after a restore. If secure credential storage is unavailable, Wren does not accept a key.
+Secure credential storage is required. Without it, Wren does not accept a key.
+
+1. Enter 16 to 128 letters, numbers, underscores, or hyphens.
+2. Select **Save**.
+
+**Replace** changes a saved key. **Remove** deletes it. Backups exclude the key, so enter it again after a restore.
 
 ## Export an encrypted backup
+
+Wren cannot recover the backup password. Test the backup with non-valuable accounts before you rely on it.
 
 The export includes accounts, names, networks, contacts, permissions, settings, and signer records. It leaves out live balances, rates, pending requests, and the Activity transaction-reference ledger.
 
@@ -91,11 +96,9 @@ The export includes accounts, names, networks, contacts, permissions, settings, 
 4. Select **Choose save location**.
 5. Save the encrypted file separately from the computer that runs Wren.
 
-Wren cannot recover the backup password. Test the backup with non-valuable accounts before you rely on it.
-
 ## Restore an encrypted backup
 
-Restore replaces the current Wren profile. It does not merge profiles.
+Restore replaces the current profile. It does not merge profiles. Stop if the file or password is not the one you expect.
 
 1. Under **Security** → **Recovery**, select **Restore backup**.
 2. Enter the backup **Backup password**.
@@ -104,15 +107,14 @@ Restore replaces the current Wren profile. It does not merge profiles.
 5. Select **Replace this Wren profile** only when the inspected backup is the one you want.
 6. Check the confirmation, then select **Replace and restart**.
 
-Wren restarts and replaces the profile atomically. If replacement fails, Wren keeps the current profile. Stop if the file or password is not the expected one.
+Wren restarts to replace the profile. If replacement fails, Wren keeps the current profile.
 
 ## About and reset
 
-Under **General** → **About**:
+**General** → **About** has these controls:
 
 - Select the **Instance ID** to copy it.
 - Check the Wren version.
 - Select **View License** to read the license.
-- Select **Reset Wren** to remove local accounts, signers, networks, contacts, custom tokens, permissions, and settings from this device.
 
-**Reset Wren** cannot be undone. Confirm that you have the required account access and a usable backup before you select **Reset Wren** in the confirmation dialog.
+**Reset Wren** removes local accounts, signers, networks, contacts, custom tokens, permissions, and settings. You cannot undo it. Before selecting **Reset Wren** in the confirmation dialog, check account access and your backup.

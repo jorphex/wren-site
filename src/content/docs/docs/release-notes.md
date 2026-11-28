@@ -6,7 +6,7 @@ sidebar:
   order: 3
 ---
 
-This page lists changes that affect Wren installation, compatibility, security, and daily use. The linked GitHub release pages are authoritative for files, checksums, compatibility metadata, and attestations.
+These notes cover installation, compatibility, security, and daily use. Each linked GitHub release provides the files, checksums, compatibility metadata, and attestations.
 
 ## Release boundary
 
@@ -14,15 +14,17 @@ Wren has no independent security audit. Linux x64 is the qualified desktop targe
 
 Simulation, decoded labels, and guardrails provide review evidence. They do not guarantee transaction safety. See [Signer and platform support](https://github.com/jorphex/wren/blob/main/HARDWARE_SUPPORT.md) for the current qualification boundary.
 
+Before installation, verify the selected file against `SHA256SUMS` and the available GitHub attestations. Current Wren releases include build and software bill of materials (SBOM) attestations. Checksums and attestations do not create a trusted Windows or Apple publisher. See [Verify a download](/docs/getting-started/install/#download-and-verify-wren).
+
 ## Current releases
 
-Wren `0.1.13` was released November 28, 2026. Companion `0.1.3` was released October 1, 2026.
+Wren `0.1.13` was released November 28, 2026. It replaces the earlier desktop releases listed below. Companion `0.1.3` was released October 1, 2026.
 
 Use Companion `0.1.3` with Wren `0.1.11` or a later compatible desktop build. Install the desktop update first. Companion `0.1.2` also works with Wren `0.1.13`.
 
 ### Wren 0.1.13
 
-Wren `0.1.13` simplifies signing reviews and adds **Find tokens**. Trezor now connects through Trezor Suite Desktop.
+Wren `0.1.13` simplifies signing reviews, adds **Find tokens**, and connects Trezor through Suite Desktop.
 
 - Groups estimated asset changes. Individual movements remain in **Advanced details**.
 - Adds a shortcut to save a reviewed contract address to Contacts.
@@ -34,11 +36,11 @@ Wren `0.1.13` simplifies signing reviews and adds **Find tokens**. Trezor now co
 - Keeps Earn actions visible in shorter windows and hides the withdrawal form when withdrawal is unavailable.
 - Makes selected options clearer and matches button feedback across the wallet.
 
-Open Trezor Suite Desktop on the same computer before connecting. Saved Trezor accounts remain in Wren. See [Connect a Trezor](/docs/use-wren/accounts/#connect-a-trezor).
+Trezor requires Suite Desktop on the same computer. Saved accounts remain in Wren. See [Connect a Trezor](/docs/use-wren/accounts/#connect-a-trezor).
 
-The Linux x64 candidate passed startup checks and a deb upgrade from `0.1.12`. The maintainer confirmed the rebuilt deb. Trezor Suite connection, signing, and reconnect passed user testing on an earlier `0.1.13` build. Full physical qualification of the Suite path remains pending.
+The Linux x64 candidate passed startup and deb-upgrade checks from `0.1.12`. The maintainer confirmed the rebuilt deb. Trezor Suite connection, signing, and reconnect passed user testing on an earlier `0.1.13` build. Full physical qualification of the Suite path remains pending.
 
-[Download Wren 0.1.13](https://github.com/jorphex/wren/releases/tag/v0.1.13). Verify the selected file against `SHA256SUMS` and its GitHub attestation before installation.
+[Download Wren 0.1.13](https://github.com/jorphex/wren/releases/tag/v0.1.13).
 
 ### Wren Companion 0.1.3
 
@@ -57,9 +59,7 @@ Update the extension separately from Wren. Both browser stores offer Companion `
 
 Released November 7, 2026.
 
-Wren `0.1.13` supersedes this release.
-
-Wren `0.1.12` adds token approval management and clearer signing reviews. It also improves balance reads, hardware wallet support, and layout.
+Wren `0.1.12` adds token approval management and clearer signing reviews. It improves balance reads, hardware support, and layout.
 
 - Adds **Approvals** to check observed ERC-20 allowances and review revocations. Earlier approvals, NFT approvals, and signed permits are not included.
 - Keeps the account, fee, and actions together in signing reviews. Raw data and advanced controls remain available.
@@ -72,13 +72,11 @@ Wren `0.1.12` adds token approval management and clearer signing reviews. It als
 
 See [Manage token approvals](/docs/use-wren/accounts/#manage-token-approvals) for list coverage and controls.
 
-[Download Wren 0.1.12](https://github.com/jorphex/wren/releases/tag/v0.1.12). Verify the selected file against `SHA256SUMS` and its GitHub attestation before installation.
+[Download Wren 0.1.12](https://github.com/jorphex/wren/releases/tag/v0.1.12).
 
 ## Wren 0.1.11
 
 Released October 1, 2026.
-
-Wren `0.1.13` supersedes this release.
 
 Wren `0.1.11` improves startup, wallet recovery, and signing.
 
@@ -89,13 +87,11 @@ Wren `0.1.11` improves startup, wallet recovery, and signing.
 - Uses an enabled network for new site connections.
 - Updates Trezor USB support to Connect 10. Safe 7 signing, cancellation, and reconnect passed user testing on Linux. Model One has also been tested with Connect 10.
 
-[Download Wren 0.1.11](https://github.com/jorphex/wren/releases/tag/v0.1.11). Verify the selected file against `SHA256SUMS` and its GitHub attestation before installation.
+[Download Wren 0.1.11](https://github.com/jorphex/wren/releases/tag/v0.1.11).
 
 ## Wren 0.1.10
 
 Released September 23, 2026.
-
-Wren `0.1.13` supersedes this release.
 
 Wren `0.1.10` adds activity from outside Wren and direct Firefox Companion installation links.
 
@@ -107,7 +103,7 @@ Wren `0.1.10` adds activity from outside Wren and direct Firefox Companion insta
 
 See [Review Activity](/docs/use-wren/activity/) for monitoring and notification controls.
 
-[Download Wren 0.1.10](https://github.com/jorphex/wren/releases/tag/v0.1.10). Verify the selected file against `SHA256SUMS` and its GitHub attestation before installation.
+[Download Wren 0.1.10](https://github.com/jorphex/wren/releases/tag/v0.1.10).
 
 ## Wren Companion 0.1.2
 
@@ -124,13 +120,11 @@ Wren Companion `0.1.2` improves connection reliability on Etherscan, BaseScan, a
 - Keeps the last known network list visible during brief local disconnects or browser background restarts. It does not store accounts, requests, transactions, or page content in that list.
 - Retains EIP-1193, EIP-6963, mutually authenticated pairing protocol 3, and the pairing and page-isolation boundaries from `0.1.1`.
 
-[Install Wren Companion 0.1.2 from the Chrome Web Store](https://chromewebstore.google.com/detail/wren-companion/ifimccfajfbgligbhcgfapdagpnfkbhn) for Chrome or Brave. [Install Wren Companion for Firefox](https://addons.mozilla.org/en-US/firefox/addon/wren-companion/) from Firefox Add-ons. Use the [Companion 0.1.2 release](https://github.com/jorphex/wren-companion/releases/tag/v0.1.2) for a verified Firefox or local archive.
+[Download Companion 0.1.2 archives](https://github.com/jorphex/wren-companion/releases/tag/v0.1.2) for Chrome, Brave, or Firefox. For current store packages, see [Install and pair Companion](/docs/getting-started/companion/).
 
 ## Wren 0.1.9
 
 Released September 9, 2026.
-
-Wren `0.1.13` supersedes this release.
 
 Wren `0.1.9` adds token prices and a shortcut to set allowances. It also refines wallet navigation and reduces package size.
 
@@ -139,17 +133,15 @@ Wren `0.1.9` adds token prices and a shortcut to set allowances. It also refines
 - Prices appear as lookups finish. Missing quotes retain the last known value, when available. Quotes without price history show no percentage change.
 - **Receive** opens on click. Click outside the panel to close it.
 - Token actions and selected controls are clearer. Portfolio totals no longer have status captions below them.
-- Updates Electron and other dependencies, removes unused packages, and reduces packaged development files.
+- Updates Electron and other dependencies. Removes unused packages and reduces packaged development files.
 
-[Download Wren 0.1.9](https://github.com/jorphex/wren/releases/tag/v0.1.9). Verify the selected file against `SHA256SUMS` and its GitHub attestation before installation.
+[Download Wren 0.1.9](https://github.com/jorphex/wren/releases/tag/v0.1.9).
 
 ## Wren 0.1.8
 
 Released September 5, 2026.
 
-Wren `0.1.13` supersedes this release.
-
-Wren `0.1.8` uses shorter text and clearer transaction states. Full and compact windows are easier to read and use.
+Wren `0.1.8` shortens text and clarifies transaction states in full and compact windows.
 
 - **Receive** shows a QR code, the full address, and **Copy address** in a small panel.
 - Portfolio totals show when prices or balances are missing or still loading.
@@ -159,13 +151,11 @@ Wren `0.1.8` uses shorter text and clearer transaction states. Full and compact 
 - Reviews keep the main decision first and technical details available. Actions remain accessible in compact windows.
 - Earn keeps **Your position** visible. During a cooldown, **Deposit** opens its amount form and **Cancel cooldown** remains available.
 
-[Download Wren 0.1.8](https://github.com/jorphex/wren/releases/tag/v0.1.8). Verify the selected file against `SHA256SUMS` and its GitHub attestation before installation.
+[Download Wren 0.1.8](https://github.com/jorphex/wren/releases/tag/v0.1.8).
 
 ## Wren 0.1.7
 
 Released September 4, 2026.
-
-Wren `0.1.13` supersedes this release.
 
 Wren `0.1.7` keeps transaction reviews stable during background updates. It also improves token approval changes and contract source verification.
 
@@ -175,54 +165,48 @@ Wren `0.1.7` keeps transaction reviews stable during background updates. It also
 - Keeps the token approval editor open when you select the requested, custom, unlimited, or revoke amount. It shows the selected allowance immediately.
 - Accepts integrity-bearing Vyper 0.4.3 `solc_json` artifacts after it checks envelope metadata and each source checksum.
 - Accepts checksummed contract addresses. A matching saved verification submission opens its existing status instead of starting another publication attempt.
-- Keeps Linux x64 qualified, Windows x64 unsigned and unqualified, and macOS x64/arm64 ad-hoc signed, unnotarized, and unqualified.
+- Keeps Linux x64 qualified, Windows x64 unsigned and unqualified, and macOS x64 and arm64 ad-hoc signed, unnotarized, and unqualified.
 
-[Download Wren 0.1.7](https://github.com/jorphex/wren/releases/tag/v0.1.7). Verify the applicable `SHA256SUMS` entry and GitHub build and SBOM attestations before installation. Checksums and attestations do not create a trusted Windows or Apple publisher.
+[Download Wren 0.1.7](https://github.com/jorphex/wren/releases/tag/v0.1.7).
 
 ## Wren 0.1.6
 
 Released September 3, 2026.
 
-Wren `0.1.13` supersedes this release.
-
 Wren `0.1.6` makes transaction reviews clearer and restores direct access to locked accounts.
 
 - Groups the decoded action, estimated asset changes, fees, nonce, contract data, and signer actions in transaction reviews. **Raw data** excludes internal Wren bookkeeping.
 - Shows requested, custom, unlimited, and revoke choices together in token approval reviews. The selected allowance remains visible.
-- Shows submitted, confirming, and confirmed states with hash, explorer, cancel, and speed-up actions when they apply.
+- Shows submitted, confirming, and confirmed states. Provides the hash, explorer, cancel, and speed-up actions when applicable.
 - Recovers supported methods and transfers in Activity from transaction data and confirmed receipts. Local calldata decoding remains available when remote metadata is unavailable.
 - Restores account renaming. Local names remain separate from ENS names.
 - Opens the required password, device PIN, passphrase, or reconnect flow when you select a locked account.
 - Renames **App activity** to **Connected apps** and uses one access rule for the badge and list.
 - Lets a known app switch to another enabled chain without another approval screen or account exposure. Unknown apps and unavailable chains fail closed.
-- Keeps Linux x64 qualified, Windows x64 unsigned and unqualified, and macOS x64/arm64 ad-hoc signed, unnotarized, and unqualified.
+- Keeps Linux x64 qualified, Windows x64 unsigned and unqualified, and macOS x64 and arm64 ad-hoc signed, unnotarized, and unqualified.
 
-[Download Wren 0.1.6](https://github.com/jorphex/wren/releases/tag/v0.1.6). Verify the applicable `SHA256SUMS` entry and GitHub build and SBOM attestations before installation. Checksums and attestations do not create a trusted Windows or Apple publisher.
+[Download Wren 0.1.6](https://github.com/jorphex/wren/releases/tag/v0.1.6).
 
 ## Wren 0.1.5
 
 Released August 31, 2026.
 
-Wren `0.1.13` supersedes this release.
-
-Wren `0.1.5` improves Activity, Control Center, wallet, and request-review workflows.
+Wren `0.1.5` improves Activity, Control center, wallet, and request-review workflows.
 
 - Opens each Activity row as a keyboard-accessible detail view. Supported entries retrieve bounded context from the configured RPC. Wren checks retained identifiers and labels incomplete evidence instead of guessing.
 - Keeps limited transaction references for the 90-day Activity window. It excludes fetched transaction bodies, calldata, opaque bytes, recipients, and amounts from Activity history and profile backups. An unchanged transaction does not recreate cleared Activity, but a newer update can appear again.
-- Adds persistent Control Center navigation, clearer signing and watch-only account groups, and direct account and network actions.
+- Adds persistent Control center navigation, clearer signing and watch-only account groups, and direct account and network actions.
 - Adds a wallet portfolio summary, direct Send, address Copy and QR actions, a clearer next-request summary, and direct Chrome Web Store routing for Companion.
 - Clarifies permit, token approval, Wallet Calls, and EIP-7702 revocation reviews.
 - Uses a consistent visual hierarchy across the dashboard, wallet, requests, balances, and management views.
 - Restores legacy Frame colors during migration and merges mixed-case account keys without losing account records.
-- Keeps Linux x64 qualified, Windows x64 unsigned and unqualified, and macOS x64/arm64 ad-hoc signed, unnotarized, and unqualified.
+- Keeps Linux x64 qualified, Windows x64 unsigned and unqualified, and macOS x64 and arm64 ad-hoc signed, unnotarized, and unqualified.
 
-[Download Wren 0.1.5](https://github.com/jorphex/wren/releases/tag/v0.1.5). Verify the applicable `SHA256SUMS` entry and GitHub build and SBOM attestations before installation. Checksums and attestations do not create a trusted Windows or Apple publisher.
+[Download Wren 0.1.5](https://github.com/jorphex/wren/releases/tag/v0.1.5).
 
 ## Wren 0.1.4
 
 Released August 24, 2026.
-
-Wren `0.1.13` supersedes this release.
 
 Wren `0.1.4` is an urgent transaction-reliability release for Base and other recognized OP Stack networks.
 
@@ -235,13 +219,13 @@ Wren `0.1.4` is an urgent transaction-reliability release for Base and other rec
 - Adds ad-hoc-signed, unnotarized Intel and Apple Silicon macOS previews. They have no trusted Apple publisher or automatic updates. Physical qualification is pending.
 - Keeps Linux x64 as the qualified target and keeps the Windows x64 preview unsigned and unqualified.
 
-[Download Wren 0.1.4](https://github.com/jorphex/wren/releases/tag/v0.1.4). Verify the applicable `SHA256SUMS` entry and GitHub build and SBOM attestations before installation. Checksums and attestations do not create a trusted Windows or Apple publisher.
+[Download Wren 0.1.4](https://github.com/jorphex/wren/releases/tag/v0.1.4).
 
 ## Wren 0.1.3
 
 Released August 22, 2026.
 
-Wren `0.1.13` supersedes this release. Upgrade before you retry an OP Stack Send that remains at **Funding check unavailable**.
+Upgrade before you retry an OP Stack Send that remains at **Funding check unavailable**.
 
 Wren `0.1.3` adds local wallet creation and contract tools. It also makes transactions, browser connections, permissions, and restart recovery clearer and more reliable.
 
@@ -254,7 +238,7 @@ Wren `0.1.3` adds local wallet creation and contract tools. It also makes transa
 - Improves keyboard, screen-reader, focus, scaling, and short-height behavior across wallet creation, account access, transactions, networks, deployment, and source publication.
 - Adds `Wren-Setup-0.1.3-unsigned-x64.exe` as a Windows x64 preview. It is a one-click current-user installer, may be shown as an unknown publisher, and is not platform-qualified.
 
-[Download Wren 0.1.3](https://github.com/jorphex/wren/releases/tag/v0.1.3). Verify the applicable `SHA256SUMS` entry and GitHub artifact attestation before installation. A checksum does not create a trusted Windows publisher.
+[Download Wren 0.1.3](https://github.com/jorphex/wren/releases/tag/v0.1.3).
 
 ## Wren 0.1.2 and Wren Companion 0.1.1
 
@@ -270,7 +254,7 @@ Wren `0.1.2` is a security, reliability, and wallet-safety update.
 - Adds optional dapp guardrails, stronger recipient review, safer native Max, reviewed token/native Sweep calls, and confirmed-recipient history.
 - Adds stronger operating-system and hardware-signer protection. It also minimizes browser transport identity retained during Companion authentication.
 
-[Download Wren 0.1.2](https://github.com/jorphex/wren/releases/tag/v0.1.2). Verify `SHA256SUMS` and the GitHub build attestations before installation.
+[Download Wren 0.1.2](https://github.com/jorphex/wren/releases/tag/v0.1.2).
 
 ### Wren Companion 0.1.1
 

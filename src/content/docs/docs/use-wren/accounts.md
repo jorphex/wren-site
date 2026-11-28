@@ -6,7 +6,7 @@ sidebar:
   order: 1
 ---
 
-Use **Control center** → **Accounts** to add and manage accounts. Wren keeps an account record separate from its signer record. A signer can expose several addresses, and you add each address as an account before you use it.
+Open **Control center** → **Accounts** to manage accounts and signers. A signer can provide several addresses. Add each address as an account before use.
 
 :::caution[Security status]
 
@@ -22,32 +22,37 @@ Wren `0.1.13` has no independent security audit. Use test accounts with no valua
 
 **Control center** → **Accounts** also provides direct **Derive new**, **Watch**, and **Import** actions.
 
-Wren currently offers these account types:
+Enter recovery phrases, private keys, and keystore passwords only in the Wren account setup. Never enter them in Wren Companion or a dapp page.
+
+Choose an account type:
 
 | Group | Option | Setup action |
 | --- | --- | --- |
-| Hardware devices | **GridPlus Lattice1** | Set **Device name**, select **Next**, enter **Enter device ID**, and select **Create**. Enter the pairing code shown on the Lattice when Wren asks for it. |
+| Hardware devices | **GridPlus Lattice1** | Set **Device name**. Select **Next**. Enter the device ID in **Enter device ID**. Select **Create**. When prompted, enter the code shown on the Lattice. |
 | Hardware devices | **Ledger device** | Connect and unlock the Ledger. Wren then shows its available addresses. |
-| Hardware devices | **Trezor device** | Open Trezor Suite Desktop on the same computer, then select **Connect with Suite** in Wren. Allow Wren in Suite and select the wallet. |
-| Create new | **Recovery phrase** | Create a password, save the 12 words that Wren shows once, and enter the requested words to confirm the backup. |
-| Create new | **Private key** under **Advanced** | Create a password, reveal or copy the key that Wren shows once, save it, and enter it again to confirm the backup. |
+| Hardware devices | **Trezor device** | Open Suite Desktop on the same computer. Select **Connect with Suite** in Wren. Allow Wren in Suite. Select the wallet. |
+| Create new | **Recovery phrase** | Create a password. Save the 12 words shown once. Enter the requested words to confirm the backup. |
+| Create new | **Private key** under **Advanced** | Create a password. Reveal or copy the key shown once. Save it. Enter it again to confirm the backup. |
 | Import existing | **Recovery phrase** | Enter the **Recovery phrase**, then select **Next**, **Continue**, and **Create** at the password steps. |
 | Import existing | **Private key** | Enter the **Private key**, then select **Next**, **Continue**, and **Create** at the password steps. |
-| Import existing | **Keystore file (JSON)** | Select **Choose keystore JSON file**, enter the keystore password, then complete the password steps. |
-| Watch-only | **Watch account** | Enter an address or ENS name in **Enter an address or ENS name**, then select **Create**. |
+| Import existing | **Keystore file (JSON)** | Select **Choose keystore JSON file**. Enter the keystore password. Complete the password steps. |
+| Watch-only | **Watch account** | Enter an address or ENS name in **Enter an address or ENS name**. Select **Create**. |
 
-The local account flow uses **Create Password** and **Confirm Password**. The password must contain at least eight characters. Wren warns about an easy-to-guess password and requires explicit confirmation before continuing. The password protects the local signer in this Wren profile. Wren cannot recover it.
+Local account setup uses **Create Password** and **Confirm Password**. Use at least eight characters. Wren requires confirmation for an easy-to-guess password. The password protects this profile's local signer. Wren cannot recover it.
 
-For a new wallet, Wren uses the operating system's secure random generator and shows the recovery phrase or private key only during setup. Finish the backup confirmation before leaving. Leaving early removes the unfinished wallet data. If you copy the secret, Wren clears the clipboard after one minute when its contents are unchanged, but clipboard history or another program may retain it.
+Wren generates new wallets with the operating system's secure random generator. It shows the secret only during setup. Finish backup confirmation before leaving. Leaving early removes the unfinished wallet data.
 
-Enter recovery phrases, private keys, and keystore passwords only in the Wren account setup. Never enter them in Wren Companion or a dapp page.
+Wren clears a copied secret after one minute if the clipboard is unchanged. Clipboard history or another program may retain the secret.
 
 ### Connect a Trezor
 
-1. Open Trezor Suite Desktop and connect the device.
-2. In Wren, select **Add account** → **Trezor device** → **Connect with Suite**.
-3. Allow Wren in Suite and select the wallet.
-4. Review requests in Wren, continue in Suite, and approve on the device.
+1. Open Trezor Suite Desktop.
+2. Connect the device.
+3. In Wren, select **Add account** → **Trezor device** → **Connect with Suite**.
+4. Allow Wren in Suite.
+5. Select the wallet.
+
+For signing, review the request in Wren. Continue in Suite, then approve on the device.
 
 Saved accounts stay in Wren. After a restart, select **Connect with Suite** in the signer details to load them again. Each passphrase wallet has its own signer. A changed address path needs a new connection.
 
@@ -55,19 +60,17 @@ Suite handles device selection, PIN, passphrase, pairing, and device confirmatio
 
 ### Add a signer address
 
-After Wren adds a hardware or local signer, open the signer card. The expanded signer view shows **Available accounts**.
+Open the hardware or local signer card to show **Available accounts**.
 
 1. Check the address on the hardware device when the device supports address display.
 2. Select an address under **Available accounts** to add it to Wren.
 3. Select the address again to remove the account record from Wren.
 
-Wren shows a check mark for an address that is already an account. Removing the account record does not move funds and does not erase the address from the signer. You can add the address again from **Available accounts**.
+A check mark identifies an address already added as an account. Removing the account record leaves funds and the signer address unchanged. You can add it again from **Available accounts**.
 
 For a watch-only account, Wren can read balances and activity when its network is available. A watch-only account cannot sign.
 
 ## Select and identify an account
-
-Use the account selector to change the current account.
 
 1. Select the current account name.
 2. Select an account from **Choose an account**.
@@ -77,8 +80,8 @@ Wren displays the account name and a shortened address. Use **Filter accounts** 
 To manage the current account, use the controls next to its address:
 
 - Select **Copy address** to copy the full checksummed address.
-- Click **Receive** to show the QR code and full address. Select **Copy address** to copy it. Click outside the panel to close it.
-- Select **Update account name**, edit **Account name**, and press Enter or leave the field to save the name.
+- Select **Receive** to show the QR code and full address. Select **Copy address** to copy it. Select outside the panel to close it.
+- Select **Update account name**. Edit **Account name**. Press Enter or leave the field to save.
 
 You can also open the account **Settings**, select **Rename account**, and edit **Account name**. A local name stays separate from an ENS name.
 
@@ -87,7 +90,7 @@ Wren may display an ENS name in place of the local name when ENS data is availab
 ## Manage token approvals
 
 1. Select an account in the wallet.
-2. Open **Approvals** below the balance card and **Receive** / **Send** buttons.
+2. Open **Approvals** below the balance card and **Receive** and **Send** buttons.
 3. Select **Refresh** to check allowances through the configured RPC.
 4. Select **Revoke** for an allowance you want to remove.
 5. Review and sign the zero-allowance transaction.
@@ -98,7 +101,7 @@ Records stay on this device for up to one year, with a limit of 500. Profile bac
 
 ## Manage app access
 
-Connected-app access is stored per account. It does not grant access to every account in the profile.
+Permissions are stored per account, not for the whole profile.
 
 Open **Control center** → **Connected apps** to find accounts with app access.
 
@@ -114,7 +117,7 @@ Revocation affects future requests for that account. It does not delete the acco
 
 An imported local signer can be locked while its account remains visible.
 
-When you select a locked account, Wren opens the required password, device PIN, passphrase, or reconnect flow. A ready software or watch-only account switches directly. A ready hardware account opens signer management.
+Selecting a locked account opens the required password, device PIN, passphrase, or reconnect prompt. Ready software and watch-only accounts switch directly. Ready hardware accounts open signer management.
 
 1. Open **Control center** → **Accounts**.
 2. Select the signer card.
@@ -123,6 +126,11 @@ When you select a locked account, Wren opens the required password, device PIN, 
 
 To remove one account, open that account's **Settings** module and select **Remove account**. Read the confirmation, then select **Confirm removal**. Wren removes the account record from this profile. Funds remain onchain.
 
-To remove a signer, open the signer card and select **Remove signer**. Read **Remove signer?**, then select **Remove signer**. Wren also removes accounts that depend on that signer from the profile. This action does not move funds or destroy the underlying hardware or recovery material. Make sure you have the required recovery material before confirming removal.
+Removing a signer also removes its accounts from this profile. Funds, hardware, and recovery material remain unchanged. Before removal, check that you have the required recovery material.
+
+1. Open the signer card.
+2. Select **Remove signer**.
+3. Read **Remove signer?**.
+4. Select **Remove signer** to confirm.
 
 If you must change derivation settings, use [Settings](/docs/use-wren/settings/) → **General** → **Accounts and signing**. Check each displayed address after the change.

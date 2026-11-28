@@ -22,24 +22,24 @@ Private alerts can appear while Wren is hidden. They omit amounts and addresses.
 2. Select an Activity row, or select **View all activity** first.
 3. Check the type, result, app, network, account, and exact times.
 
-For transactions, Wallet Calls, and EIP-7702 revocations, Wren can request bounded context from the configured RPC. It recovers supported methods and transfers from transaction data and confirmed receipts. Local calldata decoding is available when remote metadata is slow or unavailable. Wrapped-native deposits and withdrawals show the related asset changes.
+For transactions, Wallet Calls, and EIP-7702 revocations, Wren retrieves available details from the configured RPC. It recovers supported methods and transfers from transaction data and confirmed receipts. Local calldata decoding is available when remote metadata is slow or unavailable. Wrapped-native deposits and withdrawals show the related asset changes.
 
-Wren checks the retained transaction hash, sending account, and canonical block when available. The detail can show the native value, recipient or contract, bounded call context, and explorer actions. Wren labels partial or unavailable evidence instead of guessing.
+Wren checks the retained transaction hash, sending account, and canonical block when available. Details can show the native value, recipient or contract, call data, and explorer links. Wren labels partial or unavailable evidence instead of guessing.
 
-The RPC receives the transaction lookup. Wren does not use a Wren backend for this action.
+The lookup goes directly to the configured RPC.
 
 ## Understand retention
 
-Wren keeps Activity for 90 days. A private reference ledger keeps only the Activity record ID, account, origin, chain, submitted hashes, and an optional canonical block reference.
+Wren keeps Activity for 90 days. Its local ledger stores only the record ID, account, origin, chain, submitted hashes, and an optional canonical block reference.
 
 The ledger does not keep fetched transaction bodies, calldata, opaque decoded bytes, recipients, or amounts. Wren does not include it in interface state or profile backups.
 
 ## Clear Activity
 
+Clearing removes Activity for every account and local outbound-address memory. You cannot undo it. Prior-use and lookalike warnings can be unavailable until you submit new transactions.
+
 1. Select **View all activity**.
 2. Select **Clear activity**.
 3. Read the warning, then select **Clear history**.
-
-This action clears Activity for every account. It also clears local outbound-address memory. Prior-use and lookalike warnings can be unavailable until you submit new transactions. You cannot undo this action.
 
 Repeated observations of the same transaction, including a replacement, do not recreate the row. A newer pending or final update can appear again.

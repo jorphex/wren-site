@@ -6,16 +6,16 @@ sidebar:
   order: 3
 ---
 
-This tutorial starts after you install Wren. It ends when the **Control center** is ready.
+Complete the first-run tutorial to open **Control center**.
 
-Before you begin, keep a test account or a watch-only address ready. Do not use an account with valuable assets for your first Wren session.
+Have a test account or watch-only address ready. Do not use valuable assets for your first session.
 
 ## Start the tutorial
 
 1. Launch Wren.
 2. Select **Get started** on the **Meet Wren** screen.
 
-The tutorial shows one step at a time. Select **Back** to return to the previous step. Select **Skip shortcut** when you do not want to configure the shortcut.
+Select **Back** to return to a previous step.
 
 ## 1. Set the wallet shortcut
 
@@ -23,7 +23,7 @@ Wren can use one keyboard shortcut to show or hide the wallet.
 
 1. Press the shortcut shown on screen.
 2. Press it again to show Wren after it hides.
-3. Select **Next** after the shortcut works, or select **Skip shortcut**.
+3. When the shortcut works, select **Next**. To leave it unset, select **Skip shortcut**.
 
 Wren can hide automatically when it loses focus. You can change this behavior later in [Settings](/docs/use-wren/settings/).
 
@@ -49,11 +49,11 @@ Select **Next** after you review this behavior.
 The tutorial opens **Accounts**.
 
 1. Select **Add account**.
-2. Choose a hardware account, a local account, or a watch account.
+2. Choose a hardware account, a local account, or a watch-only account.
 3. Add a test account or a watch-only address for your first session.
 4. Select **Next**.
 
-Wren supports Ledger, Trezor, and GridPlus Lattice1 hardware accounts. Trezor requires Suite Desktop on the same computer; see [Connect a Trezor](/docs/use-wren/accounts/#connect-a-trezor). You can create a new encrypted wallet with a 12-word recovery phrase or Ethereum private key, or import a recovery phrase, private key, or keystore file. A watch account cannot sign.
+Wren supports hardware, encrypted local, and watch-only accounts. Watch-only accounts cannot sign. [Manage accounts](/docs/use-wren/accounts/#add-an-account) lists the options. Trezor requires [Suite Desktop on the same computer](/docs/use-wren/accounts/#connect-a-trezor).
 
 Enter a recovery phrase or private key only in Wren's account setup. Wren Companion and dapp pages do not need these secrets. When you use a hardware device, verify the address on the device before you use the account.
 
@@ -61,7 +61,7 @@ Enter a recovery phrase or private key only in Wren's account setup. Wren Compan
 
 [Wren Companion](/docs/getting-started/companion/) routes browser requests to Wren on the same computer. Companion is not a wallet or signer.
 
-1. Install Companion from the [Chrome Web Store](https://chromewebstore.google.com/detail/wren-companion/ifimccfajfbgligbhcgfapdagpnfkbhn) or [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/wren-companion/). You can also install Companion later.
+1. Install Companion from the [Chrome Web Store](https://chromewebstore.google.com/detail/wren-companion/ifimccfajfbgligbhcgfapdagpnfkbhn) or [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/wren-companion/), or leave installation for later.
 2. Review and approve or reject each browser request in Wren.
 3. Select **Next**.
 
@@ -79,7 +79,9 @@ When a dapp does not provide a network, Wren Companion lets you choose one.
 
 The final screen says **Ready to begin**.
 
-1. Review the reminder to review each request before anything is signed.
+1. Read the reminder to review each request before signing.
 2. Select **Open Wren**.
 
-Wren closes the tutorial. On first launch, read the release-status notice and select **Done** to open **Accounts** in the **Control center**. Add an account if you have not added one. Its persistent navigation provides **Home**, **Accounts**, **Networks**, **Connected apps**, and **Settings**. Wren is ready for native applications. Use [Wren Companion](/docs/getting-started/companion/) when a browser dapp needs a browser wallet.
+Wren closes the tutorial. On first launch, read the release-status notice. Select **Done** to open **Accounts** in **Control center**. Add an account if needed.
+
+The navigation provides **Home**, **Accounts**, **Networks**, **Connected apps**, and **Settings**. Wren is ready for native apps. For browser dapps, continue with [Install and pair Companion](/docs/getting-started/companion/).
