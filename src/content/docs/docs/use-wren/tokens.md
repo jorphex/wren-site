@@ -10,6 +10,16 @@ Wren checks balances on connected networks for the selected account. It also tra
 
 Wren uses a built-in token inventory for balance scans on supported networks. It also reads custom tokens, account-known tokens, and the curated Yearn assets that Earn needs. A non-zero token balance that Wren discovers becomes known for the selected account. Wren does not create a zero balance for an unknown token.
 
+## Find tokens
+
+1. Open **Control center** → **Tokens** → **Find tokens**.
+2. Select a saved **Account** and a connected **Network**.
+3. Under **Look in**, select **Recent activity** or **Token catalog**.
+4. Select **Find tokens**.
+5. Check each contract address and balance. Select **Add** for tokens you want to track.
+
+**Recent activity** checks incoming transfers seen by Wren in the past seven days. **Token catalog** checks catalog tokens through your RPC. This is not a complete account history. Select **Check next page** when available, or **Check again** to repeat the lookup. A partial result means some tokens could not be checked.
+
 ## Add a custom token
 
 1. Open **Control center**.

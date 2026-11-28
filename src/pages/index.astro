@@ -387,6 +387,7 @@ const hasCompleteLatestCommits = latestCommits.every(
 
         const detected = isMobile ? "unknown" : platformKey;
         document.querySelectorAll("[data-download-control]").forEach((control) => {
+          const version = control.dataset.downloadVersion;
           const primary = control.querySelector("[data-download-primary]");
           const choices = control.querySelector("details");
           const summary = control.querySelector("[data-download-summary]");
@@ -423,8 +424,8 @@ const hasCompleteLatestCommits = latestCommits.every(
           if (detected === "linux" || detected === "windows") {
             primary.href = links.find((link) => link.dataset.downloadPlatform === detected).href;
             primary.textContent = detected === "linux"
-              ? "Download 0.1.12 for Linux"
-              : "Get 0.1.12 Windows preview";
+              ? `Download ${version} for Linux`
+              : `Get ${version} Windows preview`;
             if (detected === "windows") {
               primary.hidden = false;
               choices.hidden = true;
@@ -432,7 +433,7 @@ const hasCompleteLatestCommits = latestCommits.every(
               summary.textContent = primary.textContent;
             }
           } else if (detected === "macos") {
-            summary.textContent = "Get 0.1.12 macOS preview";
+            summary.textContent = `Get ${version} macOS preview`;
           }
 
           document.addEventListener("click", (event) => {

@@ -10,7 +10,7 @@ Use **Control center** → **Accounts** to add and manage accounts. Wren keeps a
 
 :::caution[Security status]
 
-Wren `0.1.12` has no independent security audit. Use test accounts with no valuable assets while you evaluate it. Review the current [signer and platform support](https://github.com/jorphex/wren/blob/main/HARDWARE_SUPPORT.md) before you rely on a hardware signer.
+Wren `0.1.13` has no independent security audit. Use test accounts with no valuable assets while you evaluate it. Review the current [signer and platform support](https://github.com/jorphex/wren/blob/main/HARDWARE_SUPPORT.md) before you rely on a hardware signer.
 
 :::
 
@@ -28,7 +28,7 @@ Wren currently offers these account types:
 | --- | --- | --- |
 | Hardware devices | **GridPlus Lattice1** | Set **Device name**, select **Next**, enter **Enter device ID**, and select **Create**. Enter the pairing code shown on the Lattice when Wren asks for it. |
 | Hardware devices | **Ledger device** | Connect and unlock the Ledger. Wren then shows its available addresses. |
-| Hardware devices | **Trezor device** | Connect and unlock the Trezor. Wren then shows its available addresses. |
+| Hardware devices | **Trezor device** | Open Trezor Suite Desktop on the same computer, then select **Connect with Suite** in Wren. Allow Wren in Suite and select the wallet. |
 | Create new | **Recovery phrase** | Create a password, save the 12 words that Wren shows once, and enter the requested words to confirm the backup. |
 | Create new | **Private key** under **Advanced** | Create a password, reveal or copy the key that Wren shows once, save it, and enter it again to confirm the backup. |
 | Import existing | **Recovery phrase** | Enter the **Recovery phrase**, then select **Next**, **Continue**, and **Create** at the password steps. |
@@ -41,6 +41,17 @@ The local account flow uses **Create Password** and **Confirm Password**. The pa
 For a new wallet, Wren uses the operating system's secure random generator and shows the recovery phrase or private key only during setup. Finish the backup confirmation before leaving. Leaving early removes the unfinished wallet data. If you copy the secret, Wren clears the clipboard after one minute when its contents are unchanged, but clipboard history or another program may retain it.
 
 Enter recovery phrases, private keys, and keystore passwords only in the Wren account setup. Never enter them in Wren Companion or a dapp page.
+
+### Connect a Trezor
+
+1. Open Trezor Suite Desktop and connect the device.
+2. In Wren, select **Add account** → **Trezor device** → **Connect with Suite**.
+3. Allow Wren in Suite and select the wallet.
+4. Review requests in Wren, continue in Suite, and approve on the device.
+
+Saved accounts stay in Wren. After a restart, select **Connect with Suite** in the signer details to load them again. Each passphrase wallet has its own signer. A changed address path needs a new connection.
+
+Suite handles device selection, PIN, passphrase, pairing, and device confirmation. Do not enter these in Companion or a dapp. See the [Trezor connection guide](https://github.com/jorphex/wren/blob/v0.1.13/TREZOR_SUITE.md) for details and [signer support](https://github.com/jorphex/wren/blob/v0.1.13/HARDWARE_SUPPORT.md) for test limits.
 
 ### Add a signer address
 

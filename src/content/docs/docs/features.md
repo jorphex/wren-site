@@ -10,9 +10,9 @@ This page explains Wren's product boundary. It does not replace the exact protoc
 
 :::caution[Security status]
 
-Wren `0.1.12` and Wren Companion `0.1.3` are published releases. Wren has no independent security audit. Linux x64 is the qualified desktop target. Windows x64 is an unsigned, unqualified preview. macOS x64 and arm64 are ad-hoc signed, unnotarized, and unqualified previews. Use test accounts with no valuable assets until you have evaluated the releases for yourself.
+Wren `0.1.13` and Wren Companion `0.1.3` are published releases. Wren has no independent security audit. Linux x64 is the qualified desktop target. Windows x64 is an unsigned, unqualified preview. macOS x64 and arm64 are ad-hoc signed, unnotarized, and unqualified previews. Use test accounts with no valuable assets until you have evaluated the releases for yourself.
 
-Check the [Wren 0.1.12 release](https://github.com/jorphex/wren/releases/tag/v0.1.12) and [Companion 0.1.3 release](https://github.com/jorphex/wren-companion/releases/tag/v0.1.3) for the artifacts, checksums, compatibility metadata, and source-bound attestations.
+Check the [Wren 0.1.13 release](https://github.com/jorphex/wren/releases/tag/v0.1.13) and [Companion 0.1.3 release](https://github.com/jorphex/wren-companion/releases/tag/v0.1.3) for the artifacts, checksums, compatibility metadata, and source-bound attestations.
 
 :::
 
@@ -39,6 +39,8 @@ Support depends on the request and signer. Wren rejects unsupported transaction 
 
 Permit reviews show the account, token, amount, network, spender, expiry, and signature type. Token approval reviews keep the requested, custom, unlimited, and revoke choices with the resulting allowance. The editor stays open while Wren refreshes the review. Approval and permit editors show **Your balance**. **Use balance** sets a custom allowance with full token precision. Wallet privacy hides the balance and disables this shortcut. Select **Retry** if the balance cannot be read. Transaction reviews group the decoded action, estimated asset changes, editable fees and nonces, contract data, and signer action. A failed background refresh does not replace a usable review result. Wallet Calls reviews show the starting nonce, maximum batch fee, and transaction fee controls.
 
+Estimated asset changes are grouped; each movement remains in **Advanced details**. Wren checks the signed transaction against your approval before sending it. A reviewed contract address can be saved to Contacts.
+
 Signing reviews keep the action, account, fee, and permissions together. Required confirmations have a separate review. If the request changes, Wren requires new token-access consent. Compatible RPC traces can provide token-event previews.
 
 The account **Approvals** list can check and revoke locally observed ERC-20 allowances. See [Manage token approvals](/docs/use-wren/accounts/#manage-token-approvals) for coverage limits.
@@ -46,6 +48,8 @@ The account **Approvals** list can check and revoke locally observed ERC-20 allo
 See [How Wren protects approvals](https://github.com/jorphex/wren/blob/main/THREAT_MODEL.md), [RPC compatibility](https://github.com/jorphex/wren/blob/main/RPC_COMPATIBILITY.md), and [supported standards](https://github.com/jorphex/wren/blob/main/SUPPORTED_EIPS.md) for the exact method boundary.
 
 ## Local wallet and contract tools
+
+If the dashboard cannot open, select **Try again** or **Reload dashboard**.
 
 Wren can create an encrypted local wallet with a new 12-word recovery phrase or Ethereum private key. It uses the operating system's secure random generator, requires password and backup confirmation, and shows the new secret only during setup. Wren clears an unchanged copied secret from the clipboard after one minute, but clipboard history or another program may retain it.
 
@@ -98,7 +102,7 @@ Open the wallet account selector, then select **Add account**. **Choose an accou
 - **Import existing:** **Recovery phrase**, **Private key**, and **Keystore file (JSON)**. Wren stores imported local signer data in encrypted signer workers.
 - **Watch-only:** **Watch account**. It can monitor an address but cannot sign.
 
-Linux x64 is the qualified release target. Windows x64 is an unsigned, unqualified preview. macOS x64 and arm64 are ad-hoc signed, unnotarized, and unqualified previews without physical qualification. Trezor Safe 7 and Model One have user-test evidence with Connect 10. Model One has documented signing limitations. Ledger and GridPlus Lattice1 have implemented paths and automated coverage, but they have not been physically requalified. Other Trezor models share implementation and automated bridge coverage but have not been physically requalified. Trezor Safe 7 Bluetooth is unsupported.
+Linux x64 is the qualified release target. Windows x64 is an unsigned, unqualified preview. macOS x64 and arm64 are ad-hoc signed, unnotarized, and unqualified previews without physical qualification. Trezor uses Suite Desktop on the same computer. Connection, signing, and reconnect passed user testing on an earlier `0.1.13` build; full physical qualification remains pending. Earlier Safe 7 and Model One tests covered direct USB access. Model One has documented signing limitations. Lattice1 has user-test evidence from `0.1.12`. Ledger has automated coverage but has not been physically requalified. Other Trezor models are not physically qualified. Trezor Safe 7 Bluetooth is not qualified.
 
 These labels describe project evidence. They are not security certification. Review [Signer and platform support](https://github.com/jorphex/wren/blob/main/HARDWARE_SUPPORT.md) before you rely on a signer.
 
@@ -112,13 +116,15 @@ Wren has no first-party hosted backend. Its default services are explicit and re
 - The selected Earn surface requests its fixed vault catalog from Yearn Kong. It does not send account addresses, balances, or transaction details in that catalog request.
 - Token artwork comes from a reviewed CoinGecko asset host. Wren does not load arbitrary remote artwork.
 
-Explorers and protocol sites open only after you select them. Wren does not contact Pylon or send account addresses to an NFT indexer. The inherited NFT panel is disabled. See [Network data and privacy](https://github.com/jorphex/wren/blob/main/README.md#network-data-and-privacy) and the [threat model](https://github.com/jorphex/wren/blob/main/THREAT_MODEL.md) for more boundaries.
+Explorers and protocol sites open only after you select them. Trezor Suite Desktop handles device prompts and device metadata requests. See [Connect a Trezor](/docs/use-wren/accounts/#connect-a-trezor).
+
+Wren does not contact Pylon or send account addresses to an NFT indexer. The inherited NFT panel is disabled. See [Network data and privacy](https://github.com/jorphex/wren/blob/main/README.md#network-data-and-privacy) and the [threat model](https://github.com/jorphex/wren/blob/main/THREAT_MODEL.md) for more boundaries.
 
 ## Contacts and Earn
 
 Wren stores contacts locally. A saved contact name can appear during request review. It does not change the address or signed payload.
 
-The current **Earn** surface provides a local, allowlisted Yearn catalog on Ethereum, Base, and Katana. It can show positions and run bounded deposit, withdraw, approval, and revoke workflows. A watch-only account can inspect positions but cannot transact. Yearn vaults still have smart-contract and strategy risk. Use the exact [Yearn Earn boundary](https://github.com/jorphex/wren/blob/main/YEARN_EARN.md) for supported products and workflow evidence.
+The current **Earn** surface provides a local, allowlisted Yearn catalog on Ethereum and Base. It can show positions and run bounded deposit, withdraw, approval, and revoke workflows. A watch-only account can inspect positions but cannot transact. Yearn vaults still have smart-contract and strategy risk. Use the exact [Yearn Earn boundary](https://github.com/jorphex/wren/blob/main/YEARN_EARN.md) for supported products and workflow evidence.
 
 See [Manage tokens](/docs/use-wren/tokens/) and [Use Earn](/docs/use-wren/earn/) for task instructions.
 

@@ -54,7 +54,7 @@ After you change a derivation option, check the displayed account and address be
 
 Wren can add optional operating-system device protection to software signer files on Linux and Windows x64. The signer password remains required. macOS does not support this protection, and software signer files remain protected only by their signer password.
 
-Use **Settings** → **Security** → **Software signers** to enable, remove, or retry device protection when the operating-system credential store is available. Export a current encrypted backup before you change this setting. A protected live profile is bound to its Linux keychain or Windows user. Use an encrypted Wren backup, not a copied live profile, to move signers to another computer or user.
+Use **Settings** → **Security** → **Software signers** to enable, remove, or retry device protection when the operating-system credential store is available. Wren asks for confirmation before removing device protection. Export a current encrypted backup before you change this setting. A protected live profile is bound to its Linux keychain or Windows user. Use an encrypted Wren backup, not a copied live profile, to move signers to another computer or user.
 
 ## Browser companions
 
@@ -102,6 +102,7 @@ Restore replaces the current Wren profile. It does not merge profiles.
 3. Select **Choose backup to inspect**.
 4. Check the backup format, creation time, and signer record count.
 5. Select **Replace this Wren profile** only when the inspected backup is the one you want.
+6. Check the confirmation, then select **Replace and restart**.
 
 Wren restarts and replaces the profile atomically. If replacement fails, Wren keeps the current profile. Stop if the file or password is not the expected one.
 

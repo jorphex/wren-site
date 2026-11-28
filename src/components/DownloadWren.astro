@@ -1,5 +1,5 @@
 ---
-const version = '0.1.12';
+const version = '0.1.13';
 const release = `https://github.com/jorphex/wren/releases/tag/v${version}`;
 const base = `https://github.com/jorphex/wren/releases/download/v${version}/`;
 const packages = [
@@ -10,7 +10,7 @@ const packages = [
   { platform: 'macos', label: 'macOS preview · Intel', file: `Wren-${version}-macos-x64-unnotarized.dmg` },
 ];
 ---
-<div class="download-control" data-download-control>
+<div class="download-control" data-download-control data-download-version={version}>
   <div class="download-buttons">
     <a class="button button-primary" data-download-primary hidden href={base + packages[0].file}>Download {version}</a>
     <details class="download-choices">

@@ -10,7 +10,7 @@ Earn provides a curated Wren view of selected Yearn vaults. It is a transaction 
 
 ## Before you begin
 
-- Enable and connect the network for the vault. Earn supports Ethereum, Base, and Katana.
+- Enable and connect the network for the vault. Earn supports Ethereum and Base.
 - Select an account with a signer when you want to deposit, withdraw, stake, or manage a cooldown.
 - Keep enough native currency on that network for network fees.
 
@@ -22,7 +22,7 @@ When a chain is disabled, its status is **Enable this chain in Wren**. When its 
 
 1. Open **Control center**.
 2. Select **Earn**.
-3. Use **All**, **Ethereum**, **Base**, or **Katana** to filter the vault list.
+3. Use **All**, **Ethereum**, or **Base** to filter the vault list.
 4. Select **Refresh** to request current catalog data.
 
 While data loads, Earn shows **Loading curated Yearn vaults...**. If no catalog is available, it shows **Earn is unavailable.** and **Try again**.
@@ -36,9 +36,8 @@ The current Wren catalog contains these products:
 | Ethereum | WETH-1 yVault | WETH |
 | Ethereum | Staked yBOLD | BOLD |
 | Base | USDC Horizon yVault | USDC |
-| Katana | vbUSDC yVault | vbUSDC |
-| Katana | vbETH yVault | vbETH |
-| Katana | vbUSDT yVault | vbUSDT |
+
+Katana vaults are no longer in Wren Earn. Manage existing Katana positions on the [Yearn website](https://yearn.fi/vaults).
 
 Wren gets vault metadata from Yearn's Kong service. Wren checks the metadata against its local catalog and policy before it enables a deposit. Wren reads balances, vault positions, simulations, and receipts through the configured RPC for each network. Earn does not swap or bridge assets and does not change a dapp's network route.
 
@@ -68,7 +67,7 @@ Every Earn transaction opens Wren's simulation and signer review. A simulation i
 1. Select a vault with **Your position**.
 2. Select the position variant when the vault has more than one.
 3. Select **Withdraw**.
-4. Enter the amount in the displayed asset, or select **Max**.
+4. Enter the amount in the displayed asset, or select **Max**. The form stays hidden when withdrawal is unavailable.
 5. Select **Review Withdraw**.
 6. Review the simulation and signer request.
 7. Confirm the request with the selected signer.
