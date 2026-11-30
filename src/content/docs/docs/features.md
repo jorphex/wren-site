@@ -10,9 +10,9 @@ Wren desktop manages permissions, review, signing, and transaction submission fo
 
 :::caution[Security status]
 
-Wren `0.1.13` and Companion `0.1.3` are published releases. Wren has no independent security audit. Linux x64 is the qualified desktop target. Windows x64 is an unsigned, unqualified preview. macOS x64 and arm64 are ad-hoc signed, unnotarized, and unqualified previews. Use test accounts with no valuable assets while you evaluate Wren.
+Wren `0.1.14` and Companion `0.1.3` are published releases. Wren has no independent security audit. Linux x64 is the qualified desktop target. Windows x64 is an unsigned, unqualified preview. macOS x64 and arm64 are ad-hoc signed, unnotarized, and unqualified previews. Use test accounts with no valuable assets while you evaluate Wren.
 
-The [Wren release](https://github.com/jorphex/wren/releases/tag/v0.1.13) and [Companion release](https://github.com/jorphex/wren-companion/releases/tag/v0.1.3) provide files, checksums, compatibility metadata, and attestations.
+The [Wren release](https://github.com/jorphex/wren/releases/tag/v0.1.14) and [Companion release](https://github.com/jorphex/wren-companion/releases/tag/v0.1.3) provide files, checksums, compatibility metadata, and attestations.
 
 :::
 
@@ -39,11 +39,11 @@ Permit reviews show the account, token, amount, network, spender, expiry, and si
 
 The editor stays open during refreshes. **Your balance** shows the token balance. **Use balance** sets an allowance with full token precision. Wallet privacy hides the balance and disables this shortcut. **Retry** repeats a failed balance lookup.
 
-Transaction reviews group actions, estimated asset changes, fees, nonces, contract data, and signer controls. Each asset movement remains in **Advanced details**. A failed background refresh keeps the last usable review. Wallet Calls reviews show the starting nonce, maximum batch fee, and fee controls.
+Transaction reviews group actions, estimated asset changes, fees, nonces, contract data, and signer controls. Each asset movement remains in **Advanced details**. Reviews flag incomplete previews and highlight matching characters in lookalike addresses. A failed background refresh keeps the last usable review. Wallet Calls reviews show the starting nonce, maximum batch fee, and fee controls.
 
 Required confirmations have a separate review. Changed requests require new token-access consent. Supported RPC traces can provide token-event previews. Wren checks the signed transaction against your approval before sending it. A reviewed contract address can be saved to Contacts.
 
-The account **Approvals** list checks and revokes locally observed ERC-20 allowances. [Manage token approvals](/docs/use-wren/accounts/#manage-token-approvals) describes its coverage limits.
+The account **Approvals** list checks and revokes observed ERC-20 allowances, NFT permissions, and standing Permit2 allowances on supported networks. [Manage token approvals](/docs/use-wren/accounts/#manage-token-approvals) describes its coverage limits.
 
 Support depends on the request and signer. Wren rejects unsupported transaction types and fields. It does not rewrite them. Type-3 blob transactions are unsupported. Permit and SIWE reviews do not execute a permit contract or authenticate a web session.
 
@@ -89,7 +89,7 @@ Companion has no telemetry or remote code. Its [security policy](https://github.
 
 ## Activity details
 
-While open, Wren monitors direct transactions and standard token transfers for saved addresses on enabled, connected networks. Activity submitted outside Wren shows **Outside Wren**. Monitoring resumes after reconnects. It excludes earlier history and internal-call traces.
+While open, Wren monitors direct transactions and standard token transfers for saved addresses on enabled, connected networks. Activity submitted outside Wren shows **Outside Wren**. Monitoring resumes after reconnects. Manual searches scan earlier finalized blocks through your RPC. Internal calls need traces. Sampled RPCs lacked that evidence.
 
 Activity details show the type, result, app, network, account, and exact times. Wren retrieves supported methods and transfers from the configured RPC. Local calldata decoding remains available when remote metadata fails. Wren checks the saved hash, sending account, and canonical block when available. It labels incomplete evidence.
 
@@ -125,6 +125,7 @@ Wren has no first-party hosted backend. Requests go to configured services:
 | IPFS.io | Embedded Send content. Wren verifies the pinned directory CID before use. |
 | Yearn Kong | Fixed Earn catalog request. No account addresses, balances, or transaction details. |
 | Reviewed CoinGecko host | Recognized token artwork. Wren does not load arbitrary remote artwork. |
+| Alchemy, optional | ERC-20 lookup on Base and Robinhood Chain. Receives your IP address, selected wallet address, network, and API key. Wren checks results through your RPC. |
 | Trezor Suite Desktop | Local device access. Suite handles device prompts and device metadata requests. |
 
 Network settings offer **Custom** and **Local** RPC endpoints. [Token pricing](/docs/use-wren/tokens/#usd-values-and-missing-prices) explains price coverage and refresh timing.

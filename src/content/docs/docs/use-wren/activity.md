@@ -12,9 +12,20 @@ Each account has an **Activity** section. It records wallet requests and support
 
 Wren tracks direct transactions and standard token transfers for saved addresses on enabled, connected networks. Activity submitted elsewhere shows **Outside Wren**. Common approvals, deposits, and withdrawals have short action names.
 
-Monitoring starts at the current chain position and runs while Wren is open. Wren saves progress and resumes after reconnects and restarts. It checks for duplicates and recovers from chain reorganizations. Earlier history and internal-call traces are not included.
+Monitoring starts at the current chain position and runs while Wren is open. Wren saves progress and resumes after reconnects and restarts. It checks for duplicates and recovers from chain reorganizations. Use **Find earlier activity** for older records. Internal calls require RPC traces. Sampled RPCs lacked that evidence.
 
 Private alerts can appear while Wren is hidden. They omit amounts and addresses. To turn them off, open **Settings** → **General** and disable **Wallet activity notifications**.
+
+## Find earlier activity
+
+1. Select an account and open its full **Activity** view.
+2. Open **Find earlier activity**.
+3. Select the **Network**.
+4. To start at a specific block, enter **End at block (optional)**.
+5. Select **Scan recent blocks**, or **Scan blocks** when you entered a block number.
+6. Select **Scan older blocks** to page backward.
+
+Each scan checks up to 20 finalized blocks through the network's RPC. Partial results keep verified matches. **Retry scan** repeats an incomplete scan. Historical scans do not send notifications and use the usual 90-day retention.
 
 ## Open Activity details
 

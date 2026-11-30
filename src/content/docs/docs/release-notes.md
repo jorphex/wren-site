@@ -18,11 +18,47 @@ Before installation, verify the selected file against `SHA256SUMS` and the avail
 
 ## Current releases
 
-Wren `0.1.13` was released November 28, 2026. It replaces the earlier desktop releases listed below. Companion `0.1.3` was released October 1, 2026.
+Wren `0.1.14` was released November 30, 2026. It replaces the earlier desktop releases listed below. Companion `0.1.3` was released October 1, 2026.
 
-Use Companion `0.1.3` with Wren `0.1.11` or a later compatible desktop build. Install the desktop update first. Companion `0.1.2` also works with Wren `0.1.13`.
+Use Companion `0.1.3` with Wren `0.1.11` or a later compatible desktop build. Install the desktop update first. Companion `0.1.2` also works with Wren `0.1.14`.
 
-### Wren 0.1.13
+### Wren 0.1.14
+
+Wren `0.1.14` finds more tokens, searches earlier activity, and checks more approval types. Signing reviews make lookalike addresses and incomplete previews clearer.
+
+- Adds automatic catalog discovery on Base and Robinhood Chain. Optional Alchemy lookup finds other ERC-20 holdings with your own API key.
+- Fixes **Find tokens** balance checks through the configured RPC.
+- Searches earlier activity and approvals in finalized block ranges through your RPC.
+- Checks and revokes observed NFT permissions and standing Permit2 allowances on supported networks. Revocations use normal transaction review.
+- Expands lookalike address checks and highlights matching characters during review.
+- Marks incomplete transaction previews more clearly and speeds up fallback previews on ZKsync Era.
+- Improves recovery from stalled balance updates.
+- Adds macOS Keychain storage for Alchemy and Etherscan API keys.
+- Adds **Save name** in account settings and refines Send and approval controls.
+- Updates Ledger, icon, styling, and archive libraries.
+
+See [Find tokens](/docs/use-wren/tokens/#find-tokens), [Find earlier activity](/docs/use-wren/activity/#find-earlier-activity), and [Manage token approvals](/docs/use-wren/accounts/#manage-token-approvals) for controls and limits.
+
+The maintainer tested an earlier Linux x64 deb. The release deb passed an upgrade from `0.1.13` and paired with Companion `0.1.3` in Chrome and Firefox. Physical testing remains pending for Windows and macOS, including Keychain access after a macOS app update.
+
+[Download Wren 0.1.14](https://github.com/jorphex/wren/releases/tag/v0.1.14).
+
+### Wren Companion 0.1.3
+
+Companion `0.1.3` makes site connection retries more reliable.
+
+- Stops connection checks after three seconds so another attempt can proceed.
+- Prevents late replies from changing a retry or its network.
+- Updates the active network after connection checks succeed.
+- Lets sites request a network change when their assigned network is disabled.
+
+Transaction and approval requests keep their existing wait behavior. Pairing protocol 3 and permissions are unchanged.
+
+Update the extension separately from Wren. Both browser stores offer Companion `0.1.3`. See [Install and pair Companion](/docs/getting-started/companion/) for store links and verified release archives.
+
+## Wren 0.1.13
+
+Released November 28, 2026.
 
 Wren `0.1.13` simplifies signing reviews, adds **Find tokens**, and connects Trezor through Suite Desktop.
 
@@ -41,19 +77,6 @@ Trezor requires Suite Desktop on the same computer. Saved accounts remain in Wre
 The Linux x64 candidate passed startup and deb-upgrade checks from `0.1.12`. The maintainer confirmed the rebuilt deb. Trezor Suite connection, signing, and reconnect passed user testing on an earlier `0.1.13` build. Full physical qualification of the Suite path remains pending.
 
 [Download Wren 0.1.13](https://github.com/jorphex/wren/releases/tag/v0.1.13).
-
-### Wren Companion 0.1.3
-
-Companion `0.1.3` makes site connection retries more reliable.
-
-- Stops connection checks after three seconds so another attempt can proceed.
-- Prevents late replies from changing a retry or its network.
-- Updates the active network after connection checks succeed.
-- Lets sites request a network change when their assigned network is disabled.
-
-Transaction and approval requests keep their existing wait behavior. Pairing protocol 3 and permissions are unchanged.
-
-Update the extension separately from Wren. Both browser stores offer Companion `0.1.3`. See [Install and pair Companion](/docs/getting-started/companion/) for store links and verified release archives.
 
 ## Wren 0.1.12
 

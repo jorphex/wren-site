@@ -10,7 +10,7 @@ Open **Control center** → **Networks** to manage EVM networks. Wren can use a 
 
 :::caution[Check every network and endpoint]
 
-Wren `0.1.13` has no independent security audit. Check the chain ID, endpoint host, and connection status before you enable a network or approve a dapp-requested network. The RPC receives your network requests.
+Wren `0.1.14` has no independent security audit. Check the chain ID, endpoint host, and connection status before you enable a network or approve a dapp-requested network. The RPC receives your network requests.
 
 :::
 

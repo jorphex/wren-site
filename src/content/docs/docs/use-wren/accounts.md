@@ -10,7 +10,7 @@ Open **Control center** → **Accounts** to manage accounts and signers. A signe
 
 :::caution[Security status]
 
-Wren `0.1.13` has no independent security audit. Use test accounts with no valuable assets while you evaluate it. Review the current [signer and platform support](https://github.com/jorphex/wren/blob/main/HARDWARE_SUPPORT.md) before you rely on a hardware signer.
+Wren `0.1.14` has no independent security audit. Use test accounts with no valuable assets while you evaluate it. Review the current [signer and platform support](https://github.com/jorphex/wren/blob/main/HARDWARE_SUPPORT.md) before you rely on a hardware signer.
 
 :::
 
@@ -56,7 +56,7 @@ For signing, review the request in Wren. Continue in Suite, then approve on the 
 
 Saved accounts stay in Wren. After a restart, select **Connect with Suite** in the signer details to load them again. Each passphrase wallet has its own signer. A changed address path needs a new connection.
 
-Suite handles device selection, PIN, passphrase, pairing, and device confirmation. Do not enter these in Companion or a dapp. See the [Trezor connection guide](https://github.com/jorphex/wren/blob/v0.1.13/TREZOR_SUITE.md) for details and [signer support](https://github.com/jorphex/wren/blob/v0.1.13/HARDWARE_SUPPORT.md) for test limits.
+Suite handles device selection, PIN, passphrase, pairing, and device confirmation. Do not enter these in Companion or a dapp. See the [Trezor connection guide](https://github.com/jorphex/wren/blob/v0.1.14/TREZOR_SUITE.md) for details and [signer support](https://github.com/jorphex/wren/blob/v0.1.14/HARDWARE_SUPPORT.md) for test limits.
 
 ### Add a signer address
 
@@ -83,7 +83,7 @@ To manage the current account, use the controls next to its address:
 - Select **Receive** to show the QR code and full address. Select **Copy address** to copy it. Select outside the panel to close it.
 - Select **Update account name**. Edit **Account name**. Press Enter or leave the field to save.
 
-You can also open the account **Settings**, select **Rename account**, and edit **Account name**. A local name stays separate from an ENS name.
+You can also open the account **Settings**, edit **Account name**, and select **Save name**. A local name stays separate from an ENS name.
 
 Wren may display an ENS name in place of the local name when ENS data is available. Verify the full address before you send or approve a request.
 
@@ -93,9 +93,24 @@ Wren may display an ENS name in place of the local name when ENS data is availab
 2. Open **Approvals** below the balance card and **Receive** and **Send** buttons.
 3. Select **Refresh** to check allowances through the configured RPC.
 4. Select **Revoke** for an allowance you want to remove.
-5. Review and sign the zero-allowance transaction.
+5. Review and sign the revocation transaction. Wren checks the resulting permission after execution.
 
-The list includes approvals sent through Wren and successful direct ERC-20 approvals found by Activity. It does not include earlier approvals, NFT approvals, or signed permits.
+The list includes Wren submissions and observed standard approval events. **Refresh** checks ERC-20 allowances, ERC-721 token approvals, and ERC-721 or ERC-1155 operator permissions through your RPC.
+
+On supported networks, it also shows standing Permit2 allowances. Wren checks the app's limit, expiry, and the token's approval to Permit2. **Revoke** clears the chosen app's allowance for that token.
+
+An approval event can identify a permission created by a mined permit. Unused permit signatures have separate nonce and expiry rules. The list is not a complete permission history.
+
+### Find older approvals
+
+1. In **Approvals**, open **Find older approvals**.
+2. Select the **Network**.
+3. To narrow the search, enter **Token or NFT contract (optional)**.
+4. To start earlier, enter **End at block (optional)**.
+5. Select **Scan recent blocks**, or **Scan blocks** when you entered a block number.
+6. Select **Scan older blocks** to page backward, or **Retry scan** after an incomplete result.
+
+A scan checks up to 20 finalized blocks across contracts, or up to 1,000 blocks for one contract. Searches use your network's RPC and keep verified matches from partial results.
 
 Records stay on this device for up to one year, with a limit of 500. Profile backups exclude these records. **Forget observed approvals** clears the list without changing onchain allowances.
 

@@ -8,7 +8,7 @@ sidebar:
 
 Wren checks the selected account's balances on connected networks. Token entries control display. They do not change assets on the network.
 
-Balance scans use Wren's token catalog, custom tokens, tokens known to the account, and Yearn assets used by Earn. Discovered non-zero balances become known to the selected account. Wren does not create zero balances for unknown tokens.
+Balance scans use Wren's token catalog, custom tokens, tokens known to the account, and Yearn assets used by Earn. Automatic catalog discovery also runs on Base and Robinhood Chain. Discovered non-zero balances become known to the selected account. Wren does not create zero balances for unknown tokens.
 
 ## Find tokens
 
@@ -20,6 +20,17 @@ Balance scans use Wren's token catalog, custom tokens, tokens known to the accou
 6. Select **Add** for tokens you want to track.
 
 **Recent activity** checks incoming transfers seen by Wren in the past seven days. **Token catalog** checks catalog tokens through your RPC. This is not a complete account history. Select **Check next page** when available, or **Check again** to repeat the lookup. A partial result means some tokens could not be checked.
+
+### Look up tokens with Alchemy
+
+Alchemy lookup supports Base and Robinhood Chain. It shares your IP address, selected wallet address, network, and API key with Alchemy. Wren checks the results through your configured RPC.
+
+1. Add your own Alchemy API key under [Settings → Advanced](/docs/use-wren/settings/#token-lookup).
+2. Open **Find tokens** and select the account and network.
+3. Under **Look in**, select **Alchemy**.
+4. Select **Look up tokens**.
+5. Check each contract address and balance before selecting **Add**.
+6. Select **Load more** for another page, or **Start new lookup** to begin again.
 
 ## Add a custom token
 

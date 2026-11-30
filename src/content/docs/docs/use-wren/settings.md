@@ -14,7 +14,7 @@ Open **Control center** → **Settings** to find these groups:
 | **Privacy** | Recent-recipient history on this device |
 | **Connections** | Browser companions and local applications, shown after pairing |
 | **Security** | Recovery and Software signers |
-| **Advanced** | Contract verification |
+| **Advanced** | Contract verification and Token discovery |
 
 ## Desktop behavior
 
@@ -72,6 +72,19 @@ Each paired local application appears as **Local app** with a shortened **Connec
 - Select **Revoke**, then **Confirm revoke**, to disconnect the application.
 
 Revocation removes the local application's access, pending requests, and subscriptions. The application must pair again with a matching code to reconnect.
+
+## Token lookup
+
+**Settings** → **Advanced** → **Token discovery** stores an optional **Alchemy API key** for [Find tokens](/docs/use-wren/tokens/#look-up-tokens-with-alchemy) on Base and Robinhood Chain.
+
+Secure storage is required. If the key is unavailable, restart Wren and allow Keychain access.
+
+1. Enter your key in **Alchemy API key**. Use 16 to 128 letters, numbers, underscores, or hyphens.
+2. Select **Save key**.
+
+Use **Replace key** to change it or **Remove key** to delete it. Wren protects saved Alchemy and Etherscan keys with the operating-system credential store. macOS uses Keychain. Physical testing of Keychain access after an app update remains pending.
+
+Profile backups exclude API keys. Enter them again after a restore.
 
 ## Contract verification
 
