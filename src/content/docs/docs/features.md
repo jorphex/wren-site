@@ -10,9 +10,9 @@ Wren desktop manages permissions, review, signing, and transaction submission fo
 
 :::caution[Security status]
 
-Wren `0.1.14` and Companion `0.1.3` are published releases. Wren has no independent security audit. Linux x64 is the qualified desktop target. Windows x64 is an unsigned, unqualified preview. macOS x64 and arm64 are ad-hoc signed, unnotarized, and unqualified previews. Use test accounts with no valuable assets while you evaluate Wren.
+Wren `0.1.15` and Companion `0.1.3` are published releases. Wren has no independent security audit. Linux x64 is the qualified desktop target. Windows x64 is an unsigned, unqualified preview. macOS x64 and arm64 are ad-hoc signed, unnotarized, and unqualified previews. Use test accounts with no valuable assets while you evaluate Wren.
 
-The [Wren release](https://github.com/jorphex/wren/releases/tag/v0.1.14) and [Companion release](https://github.com/jorphex/wren-companion/releases/tag/v0.1.3) provide files, checksums, compatibility metadata, and attestations.
+The [Wren release](https://github.com/jorphex/wren/releases/tag/v0.1.15) and [Companion release](https://github.com/jorphex/wren-companion/releases/tag/v0.1.3) provide files, checksums, compatibility metadata, and attestations.
 
 :::
 
@@ -48,6 +48,16 @@ The account **Approvals** list checks and revokes observed ERC-20 allowances, NF
 Support depends on the request and signer. Wren rejects unsupported transaction types and fields. It does not rewrite them. Type-3 blob transactions are unsupported. Permit and SIWE reviews do not execute a permit contract or authenticate a web session.
 
 The [threat model](https://github.com/jorphex/wren/blob/main/THREAT_MODEL.md), [RPC compatibility reference](https://github.com/jorphex/wren/blob/main/RPC_COMPATIBILITY.md), and [supported standards](https://github.com/jorphex/wren/blob/main/SUPPORTED_EIPS.md) define the exact limits.
+
+## Privacy Pools
+
+Open **Send** → **Privacy Pools** with a Wren software signer. Privacy Pools supports ETH and USDC on Ethereum and Base. You can shield funds, make a private payment, or unshield to a saved wallet.
+
+Shielded deposits must pass screening before payments or unshielding. Review the quoted payout and fees before approval. Payouts are public. Timing and amounts can link payouts to deposits. Privacy Pools does not guarantee anonymity. Live checks for this release are pending.
+
+0xbow provides screening and relayed payments. The relayer receives the payout address, amount, proof, and encrypted note data. RPC note lookups can associate pool commitments with your wallet. Private payouts need an RPC that can read finalized state.
+
+Recovery with [external services paused](/docs/use-wren/settings/#external-services) uses cached proof files. A profile without those files needs a download with services enabled. Opening with services paused may require an archive RPC.
 
 ## Local wallet and contract tools
 
@@ -122,13 +132,17 @@ Wren has no first-party hosted backend. Requests go to configured services:
 | --- | --- |
 | PublicNode or your selected RPC | Network reads and transaction submission. Receives your IP address and requests, including queried addresses, calldata, and signed transactions. |
 | DefiLlama and GeckoTerminal | USD prices. Receive your IP address, network IDs, and token IDs. No wallet addresses or balances. |
-| IPFS.io | Embedded Send content. Wren verifies the pinned directory CID before use. |
+| IPFS.io or your gateway | Token metadata. Receives your IP address and the requested content ID and path. |
+| 0xbow | Privacy Pools screening and relayed payouts. Receives your IP address, chain queries, and payout details. |
+| Pinata or IPFS.io | Pool proof files. Receives your IP address and the requested circuit content ID. Wren checks pinned hashes. |
 | Yearn Kong | Fixed Earn catalog request. No account addresses, balances, or transaction details. |
 | Reviewed CoinGecko host | Recognized token artwork. Wren does not load arbitrary remote artwork. |
+| Resolver gateways | Off-chain ENS. Receive your IP address and name or address lookups. |
+| GitHub | Desktop update checks. Receives your IP address and release requests. |
 | Alchemy, optional | ERC-20 lookup on Base and Robinhood Chain. Receives your IP address, selected wallet address, network, and API key. Wren checks results through your RPC. |
 | Trezor Suite Desktop | Local device access. Suite handles device prompts and device metadata requests. |
 
-Network settings offer **Custom** and **Local** RPC endpoints. [Token pricing](/docs/use-wren/tokens/#usd-values-and-missing-prices) explains price coverage and refresh timing.
+[External services](/docs/use-wren/settings/#external-services) controls optional requests. Configured RPCs and signer connections stay available. Network settings offer **Custom** and **Local** RPC endpoints. [Token pricing](/docs/use-wren/tokens/#usd-values-and-missing-prices) explains price coverage and refresh timing.
 
 Explorers and protocol sites open only when selected. Wren does not contact Pylon or send addresses to an NFT indexer. The inherited NFT panel is disabled.
 

@@ -20,7 +20,7 @@ Install Companion from the official Chrome Web Store or Firefox Add-ons listing 
 
 Complete these checks before installation:
 
-- [Install Wren 0.1.14](/docs/getting-started/install/), or a later compatible desktop release, and keep Wren running.
+- [Install Wren 0.1.15](/docs/getting-started/install/), or a later compatible desktop release, and keep Wren running.
 - Use a current Chrome, Brave, or Firefox browser.
 - Use a disposable browser profile and a test-only wallet account for the first connection.
 - Remove or disable any other extension that claims to be Wren. Do not pair an unofficial archive.
@@ -73,7 +73,7 @@ Check the compatibility file for these values:
 - Pairing protocol 3.
 - The official Wren repository, `main` branch, and minimum desktop commit.
 
-Your desktop commit must be the listed commit or a later commit on that branch. Wren `0.1.14` meets this requirement.
+Your desktop commit must be the listed commit or a later commit on that branch. Wren `0.1.15` meets this requirement.
 
 Stop if the archive, checksum, compatibility metadata, repository, or attested source does not match.
 

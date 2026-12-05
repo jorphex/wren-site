@@ -10,7 +10,7 @@ Open **Control center** → **Accounts** to manage accounts and signers. A signe
 
 :::caution[Security status]
 
-Wren `0.1.14` has no independent security audit. Use test accounts with no valuable assets while you evaluate it. Review the current [signer and platform support](https://github.com/jorphex/wren/blob/main/HARDWARE_SUPPORT.md) before you rely on a hardware signer.
+Wren `0.1.15` has no independent security audit. Use test accounts with no valuable assets while you evaluate it. Review the current [signer and platform support](https://github.com/jorphex/wren/blob/main/HARDWARE_SUPPORT.md) before you rely on a hardware signer.
 
 :::
 
@@ -56,7 +56,7 @@ For signing, review the request in Wren. Continue in Suite, then approve on the 
 
 Saved accounts stay in Wren. After a restart, select **Connect with Suite** in the signer details to load them again. Each passphrase wallet has its own signer. A changed address path needs a new connection.
 
-Suite handles device selection, PIN, passphrase, pairing, and device confirmation. Do not enter these in Companion or a dapp. See the [Trezor connection guide](https://github.com/jorphex/wren/blob/v0.1.14/TREZOR_SUITE.md) for details and [signer support](https://github.com/jorphex/wren/blob/v0.1.14/HARDWARE_SUPPORT.md) for test limits.
+Suite handles device selection, PIN, passphrase, pairing, and device confirmation. Do not enter these in Companion or a dapp. See the [Trezor connection guide](https://github.com/jorphex/wren/blob/v0.1.15/TREZOR_SUITE.md) for details and [signer support](https://github.com/jorphex/wren/blob/v0.1.15/HARDWARE_SUPPORT.md) for test limits.
 
 ### Add a signer address
 

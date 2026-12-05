@@ -11,7 +11,7 @@ Open **Control center** → **Settings** to find these groups:
 | Group | Controls |
 | --- | --- |
 | **General** | Desktop behavior, Accounts and signing, About |
-| **Privacy** | Recent-recipient history on this device |
+| **Privacy** | Recent-recipient history and External services |
 | **Connections** | Browser companions and local applications, shown after pairing |
 | **Security** | Recovery and Software signers |
 | **Advanced** | Contract verification and Token discovery |
@@ -30,6 +30,17 @@ Open **Control center** → **Settings** to find these groups:
 | **Display gas in menu bar** | On macOS builds, show the mainnet gas price in the menu bar. macOS is not a qualified release target. |
 
 Notifications require operating-system support, a hidden Wren window, and an enabled setting. They report confirmed, failed, replaced, or pending submissions and supported activity from outside Wren. Select a notification to open its Activity entry.
+
+## External services
+
+Open **Settings** → **Privacy** → **External services**.
+
+- Turn off **Allow external services** to pause optional requests. Wren keeps your individual choices for later.
+- To pause one feature, leave the main switch on and turn off that feature's toggle.
+
+The controls cover prices, artwork, contract lookups and publication, Earn data, Privacy Pools, IPFS token metadata, off-chain ENS, Alchemy, and update checks. Configured RPCs and signer connections remain available.
+
+With Earn data off, existing positions and exits remain available through pinned vaults and RPC reads. New deposits and staking need fresh catalog data. Privacy Pools recovery uses cached proof files. See [Privacy Pools limits](/docs/features/#privacy-pools).
 
 ## Accounts and signing
 

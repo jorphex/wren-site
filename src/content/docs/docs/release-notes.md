@@ -18,11 +18,42 @@ Before installation, verify the selected file against `SHA256SUMS` and the avail
 
 ## Current releases
 
-Wren `0.1.14` was released November 30, 2026. It replaces the earlier desktop releases listed below. Companion `0.1.3` was released October 1, 2026.
+Wren `0.1.15` was released December 4, 2026. It replaces the earlier desktop releases listed below. Companion `0.1.3` was released October 1, 2026.
 
-Use Companion `0.1.3` with Wren `0.1.11` or a later compatible desktop build. Install the desktop update first. Companion `0.1.2` also works with Wren `0.1.14`.
+Use Companion `0.1.3` with Wren `0.1.11` or a later compatible desktop build. Install the desktop update first. Companion `0.1.2` also works with Wren `0.1.15`.
 
-### Wren 0.1.14
+### Wren 0.1.15
+
+Wren `0.1.15` adds Privacy Pools for ETH and USDC on Ethereum and Base.
+
+- Opens Privacy Pools from **Send** with a Wren software signer. Shield funds, make a private payment, or unshield to a saved wallet.
+- Requires screening before shielded deposits can fund payments or unshielding. Review the quoted payout and fees before approval. Payouts are public. Timing and amounts can link them to deposits.
+- Adds **Settings** → **Privacy** → **External services** to pause optional requests. Configured RPCs and signer connections remain available.
+- Improves balance recovery after RPC interruptions. Activity and notification links use the configured explorer.
+- Lets Earn withdraw BOLD directly from unstaked yBOLD.
+
+The Linux x64 candidate at `bfff8822` passed automated package and renderer checks. Installed-app upgrades and live Privacy Pools checks are pending. Windows and macOS physical qualification remains pending.
+
+See [Privacy Pools](/docs/features/#privacy-pools), [External services](/docs/use-wren/settings/#external-services), and [Manage yBOLD](/docs/use-wren/earn/#manage-ybold) for details.
+
+[Download Wren 0.1.15](https://github.com/jorphex/wren/releases/tag/v0.1.15).
+
+### Wren Companion 0.1.3
+
+Companion `0.1.3` makes site connection retries more reliable.
+
+- Stops connection checks after three seconds so another attempt can proceed.
+- Prevents late replies from changing a retry or its network.
+- Updates the active network after connection checks succeed.
+- Lets sites request a network change when their assigned network is disabled.
+
+Transaction and approval requests keep their existing wait behavior. Pairing protocol 3 and permissions are unchanged.
+
+Update the extension separately from Wren. Both browser stores offer Companion `0.1.3`. See [Install and pair Companion](/docs/getting-started/companion/) for store links and verified release archives.
+
+## Wren 0.1.14
+
+Released November 30, 2026.
 
 Wren `0.1.14` finds more tokens, searches earlier activity, and checks more approval types. Signing reviews make lookalike addresses and incomplete previews clearer.
 
@@ -42,19 +73,6 @@ See [Find tokens](/docs/use-wren/tokens/#find-tokens), [Find earlier activity](/
 The maintainer tested an earlier Linux x64 deb. The release deb passed an upgrade from `0.1.13` and paired with Companion `0.1.3` in Chrome and Firefox. Physical testing remains pending for Windows and macOS, including Keychain access after a macOS app update.
 
 [Download Wren 0.1.14](https://github.com/jorphex/wren/releases/tag/v0.1.14).
-
-### Wren Companion 0.1.3
-
-Companion `0.1.3` makes site connection retries more reliable.
-
-- Stops connection checks after three seconds so another attempt can proceed.
-- Prevents late replies from changing a retry or its network.
-- Updates the active network after connection checks succeed.
-- Lets sites request a network change when their assigned network is disabled.
-
-Transaction and approval requests keep their existing wait behavior. Pairing protocol 3 and permissions are unchanged.
-
-Update the extension separately from Wren. Both browser stores offer Companion `0.1.3`. See [Install and pair Companion](/docs/getting-started/companion/) for store links and verified release archives.
 
 ## Wren 0.1.13
 

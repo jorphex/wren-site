@@ -78,7 +78,7 @@ The withdrawal form stays hidden when withdrawal is unavailable.
 7. Confirm the request with the selected signer.
 8. Select **Resume** after each confirmed step.
 
-For direct vaults, an exact withdrawal uses **withdraw**. **Max** uses the full share balance with **redeem**. Wren fixes withdrawal loss tolerance at `0%`. Earn has no loss-tolerance or slippage setting.
+For most direct vaults, an exact withdrawal uses **withdraw**. **Max** uses the full share balance with **redeem**. Unstaked yBOLD uses **withdraw** for both exact amounts and **Max**. Wren fixes withdrawal loss tolerance at `0%`. Earn has no loss-tolerance or slippage setting.
 
 ### Withdraw locked yvUSD
 
@@ -98,7 +98,7 @@ Earn shows **Cooldown in progress**, **Your withdrawal window is open now**, or 
 
 ### Manage yBOLD
 
-New BOLD deposits finish staked as ysyBOLD. If you already hold unstaked yBOLD, select **Stake existing yBOLD** before you withdraw it. A staked withdrawal returns BOLD through the reviewed Yearn route.
+New BOLD deposits finish staked as ysyBOLD. Existing unstaked yBOLD can withdraw BOLD directly without staking first. **Stake existing yBOLD** remains a separate option. A staked withdrawal returns BOLD through the reviewed Yearn route.
 
 ![Each Earn step waits for Wren review and signer confirmation. Resume queues the next step. Retry is only for an unsubmitted step.](../../../../assets/docs/wren-earn-workflow.svg)
 
