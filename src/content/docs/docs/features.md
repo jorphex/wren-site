@@ -148,7 +148,9 @@ Wren has no first-party hosted backend. Requests go to configured services:
 | Alchemy, optional | ERC-20 lookup on Base and Robinhood Chain. Receives your IP address, selected wallet address, network, and API key. Wren checks results through your RPC. |
 | Trezor Suite Desktop | Local device access. Suite handles device prompts and device metadata requests. |
 
-[External services](/docs/use-wren/settings/#external-services) controls optional requests. Configured RPCs and signer connections stay available. Network settings offer **Custom** and **Local** RPC endpoints. [Token pricing](/docs/use-wren/tokens/#usd-values-and-missing-prices) explains price coverage and refresh timing.
+In **Settings** → **Privacy** → [**External services**](/docs/use-wren/settings/#external-services), turn off **Allow external services** to disable optional requests, or turn off individual features. These controls cover every service above except configured RPCs and signer connections, including Trezor Suite Desktop, which stay connected.
+
+Network settings offer **Custom** and **Local** RPC endpoints. [Token pricing](/docs/use-wren/tokens/#usd-values-and-missing-prices) explains price coverage and refresh timing.
 
 Explorers and protocol sites open only when selected. Wren does not contact Pylon or send addresses to an NFT indexer. The inherited NFT panel is disabled.
 

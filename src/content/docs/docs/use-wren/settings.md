@@ -38,7 +38,7 @@ Open **Settings** → **Privacy** → **External services**.
 - Turn off **Allow external services** to pause optional requests. Wren keeps your individual choices for later.
 - To pause one feature, leave the main switch on and turn off that feature's toggle.
 
-The controls cover prices, artwork, contract lookups and publication, Earn data, Privacy Pools, IPFS token metadata, off-chain ENS, Alchemy, and update checks. Configured RPCs and signer connections remain available.
+The controls cover prices, artwork, contract lookups and publication, Earn data, Privacy Pools, IPFS token metadata, off-chain ENS, Alchemy, and update checks. Configured RPCs and signer connections, including Trezor Suite Desktop, stay connected.
 
 With Earn data off, existing positions and exits remain available through pinned vaults and RPC reads. New deposits and staking need fresh catalog data. Privacy Pools recovery uses cached proof files. See [Privacy Pools limits](/docs/features/#privacy-pools).
 
