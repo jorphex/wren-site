@@ -10,11 +10,11 @@ Each account has an **Activity** section. It records wallet requests and support
 
 ## Monitor account activity
 
-Wren tracks direct transactions and standard token transfers for saved addresses on enabled, connected networks. Activity submitted elsewhere shows **Outside Wren**. Common approvals, deposits, and withdrawals have short action names.
+Wren tracks direct transactions and standard token transfers for saved addresses on enabled, connected networks. Activity with no known submitting app shows **Observed on** followed by the network. Common approvals, deposits, and withdrawals have short action names.
 
 Monitoring starts at the current chain position and runs while Wren is open. Wren saves progress and resumes after reconnects and restarts. It checks for duplicates and recovers from chain reorganizations. Use **Find earlier activity** for older records. Internal calls require RPC traces. Sampled RPCs lacked that evidence.
 
-Private alerts can appear while Wren is hidden. They omit amounts and addresses. To turn them off, open **Settings** → **General** and disable **Wallet activity notifications**.
+Notifications can appear while Wren is hidden. They show the account name or shortened address, network, known origin, and short transaction details. Selecting an alert opens Activity details. To turn them off, disable **Settings** → **General** → **Wallet activity notifications**.
 
 ## Find earlier activity
 

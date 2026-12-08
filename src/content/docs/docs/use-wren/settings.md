@@ -23,13 +23,13 @@ Open **Control center** → **Settings** to find these groups:
 | **Wallet shortcut** | Select **Edit** to change the shortcut that shows or hides Wren. Use **Enable wallet shortcut** to turn it on or off. |
 | **Interface scale** | Select **100%**, **125%**, or **150%**. Wren can reduce the effective scale to fit the display. |
 | **Auto-hide** | Hide Wren when it loses focus. |
-| **Wallet activity notifications** | Show private updates while Wren is hidden. Wren does not include the app, account, network, amount, address, call data, transaction hash, or delegation details. |
+| **Wallet activity notifications** | Show account, network, origin, and short transaction details while Wren is hidden. |
 | **Run on startup** | Start Wren when you sign in. |
 | **Reveal from screen edge** | Show Wren when the pointer rests at the selected display edge. |
 | **Wallet side** | Select **Right** or **Left** for the edge that reveals Wren and the side where it appears. |
 | **Display gas in menu bar** | On macOS builds, show the mainnet gas price in the menu bar. macOS is not a qualified release target. |
 
-Notifications require operating-system support, a hidden Wren window, and an enabled setting. They report confirmed, failed, replaced, or pending submissions and supported activity from outside Wren. Select a notification to open its Activity entry.
+Notifications require operating-system support, a hidden Wren window, and an enabled setting. They show the account name or shortened address, network, and known origin. Mined alerts include a short transaction hash. Pending alerts include elapsed time. Watch-only and external activity have identifying labels. Select a notification to open its Activity details.
 
 ## External services
 

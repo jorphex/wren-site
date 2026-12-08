@@ -8,7 +8,9 @@ sidebar:
 
 Wren checks the selected account's balances on connected networks. Token entries control display. They do not change assets on the network.
 
-Balance scans use Wren's token catalog, custom tokens, tokens known to the account, and Yearn assets used by Earn. Automatic catalog discovery also runs on Base and Robinhood Chain. Discovered non-zero balances become known to the selected account. Wren does not create zero balances for unknown tokens.
+Balance scans use Wren's token catalog, custom tokens, tokens known to the account, and Yearn assets used by Earn. Catalog discovery covers verified chains, including Base and Robinhood Chain. Discovered non-zero balances become known to the selected account. Wren does not create zero balances for unknown tokens.
+
+Monitored incoming ERC-20 transfers can also reveal unknown tokens. Wren checks the balance and token details through your configured RPC before adding a discovered non-zero balance.
 
 ## Find tokens
 

@@ -10,9 +10,9 @@ Wren desktop manages permissions, review, signing, and transaction submission fo
 
 :::caution[Security status]
 
-Wren `0.1.15` and Companion `0.1.3` are published releases. Wren has no independent security audit. Linux x64 is the qualified desktop target. Windows x64 is an unsigned, unqualified preview. macOS x64 and arm64 are ad-hoc signed, unnotarized, and unqualified previews. Use test accounts with no valuable assets while you evaluate Wren.
+Wren `0.1.16` and Companion `0.1.3` are published releases. Wren has no independent security audit. Linux x64 is the qualified desktop target. Windows x64 is an unsigned, unqualified preview. macOS x64 and arm64 are ad-hoc signed, unnotarized, and unqualified previews. Use test accounts with no valuable assets while you evaluate Wren.
 
-The [Wren release](https://github.com/jorphex/wren/releases/tag/v0.1.15) and [Companion release](https://github.com/jorphex/wren-companion/releases/tag/v0.1.3) provide files, checksums, compatibility metadata, and attestations.
+The [Wren release](https://github.com/jorphex/wren/releases/tag/v0.1.16) and [Companion release](https://github.com/jorphex/wren-companion/releases/tag/v0.1.3) provide files, checksums, compatibility metadata, and attestations.
 
 :::
 
@@ -43,6 +43,8 @@ Transaction reviews group actions, estimated asset changes, fees, nonces, contra
 
 Required confirmations have a separate review. Changed requests require new token-access consent. Supported RPC traces can provide token-event previews. Wren checks the signed transaction against your approval before sending it. A reviewed contract address can be saved to Contacts.
 
+Signature requests show live signing progress in the footer.
+
 The account **Approvals** list checks and revokes observed ERC-20 allowances, NFT permissions, and standing Permit2 allowances on supported networks. [Manage token approvals](/docs/use-wren/accounts/#manage-token-approvals) describes its coverage limits.
 
 Support depends on the request and signer. Wren rejects unsupported transaction types and fields. It does not rewrite them. Type-3 blob transactions are unsupported. Permit and SIWE reviews do not execute a permit contract or authenticate a web session.
@@ -64,6 +66,8 @@ Recovery with [external services paused](/docs/use-wren/settings/#external-servi
 Wren creates encrypted local wallets with a 12-word recovery phrase or an Ethereum private key. It uses the operating system's secure random generator. Setup requires password and backup confirmation. Wren shows the secret only during setup.
 
 Wren clears a copied secret after one minute if the clipboard is unchanged. Clipboard history or another program may retain the secret.
+
+In **Send**, the amount stays editable during a **Max** quote. Expired Max quotes refresh in place.
 
 The dashboard prepares contract deployments from complete EVM creation data and optional native value. It does not compile Solidity or Vyper. Deployment uses RPC gas, simulation, and nonce checks, followed by the normal review, signing, and single submission.
 
@@ -99,7 +103,7 @@ Companion has no telemetry or remote code. Its [security policy](https://github.
 
 ## Activity details
 
-While open, Wren monitors direct transactions and standard token transfers for saved addresses on enabled, connected networks. Activity submitted outside Wren shows **Outside Wren**. Monitoring resumes after reconnects. Manual searches scan earlier finalized blocks through your RPC. Internal calls need traces. Sampled RPCs lacked that evidence.
+While open, Wren monitors direct transactions and standard token transfers for saved addresses on enabled, connected networks. Activity with no known submitting app shows **Observed on** followed by the network. Monitoring resumes after reconnects. Manual searches scan earlier finalized blocks through your RPC. Internal calls need traces. Sampled RPCs lacked that evidence.
 
 Activity details show the type, result, app, network, account, and exact times. Wren retrieves supported methods and transfers from the configured RPC. Local calldata decoding remains available when remote metadata fails. Wren checks the saved hash, sending account, and canonical block when available. It labels incomplete evidence.
 
