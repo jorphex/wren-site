@@ -7,7 +7,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Wren',
-      description: 'User documentation for the Wren desktop EVM wallet and Wren Companion.',
+      description: 'User documentation for Wren desktop, Wren Mobile, and Wren Companion.',
       favicon: '/assets/wren-favicon-32.png',
       logo: {
         src: './public/assets/wren-mark.svg',
@@ -33,12 +33,13 @@ export default defineConfig({
           label: 'Get started',
           items: [
             { slug: 'docs/getting-started/install' },
+            { slug: 'docs/getting-started/android' },
             { slug: 'docs/getting-started/onboarding' },
             { slug: 'docs/getting-started/companion' },
           ],
         },
         {
-          label: 'Use Wren',
+          label: 'Use Wren desktop',
           items: [
             { slug: 'docs/use-wren/accounts' },
             { slug: 'docs/use-wren/activity' },

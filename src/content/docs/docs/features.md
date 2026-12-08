@@ -8,6 +8,8 @@ sidebar:
 
 Wren desktop manages permissions, review, signing, and transaction submission for browser dapps and native apps. The [Wren repository](https://github.com/jorphex/wren) records protocol details and test coverage.
 
+This page describes desktop features. [Wren Mobile for Android](/docs/getting-started/android/) has separate installation and support limits.
+
 :::caution[Security status]
 
 Wren `0.1.16` and Companion `0.1.3` are published releases. Wren has no independent security audit. Linux x64 is the qualified desktop target. Windows x64 is an unsigned, unqualified preview. macOS x64 and arm64 are ad-hoc signed, unnotarized, and unqualified previews. Use test accounts with no valuable assets while you evaluate Wren.
@@ -168,11 +170,11 @@ The one-time [Frame profile import](/docs/getting-started/install/#import-a-fram
 
 ## Current unsupported boundary
 
-The current release does not support these uses:
+Wren desktop does not support these uses:
 
 - Windows, macOS, or Linux arm64 as qualified desktop targets. Windows x64 and macOS x64 and arm64 have unqualified preview packages.
 - Direct Trezor Safe 7 Bluetooth access.
-- Smart accounts, ERC-4337 user operations, mobile, or WalletConnect.
+- Smart accounts, ERC-4337 user operations, or WalletConnect.
 - Atomic EIP-5792 execution, EIP-4844 type-3 blob transactions, or externally supplied EIP-7702 authorization input.
 
 [Advanced execution boundaries](https://github.com/jorphex/wren/blob/main/EXECUTION_BOUNDARIES.md) defines transaction limits. [Signer and platform support](https://github.com/jorphex/wren/blob/main/HARDWARE_SUPPORT.md) records device and operating-system tests.

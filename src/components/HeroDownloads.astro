@@ -1,0 +1,24 @@
+---
+import DownloadWren from './DownloadWren.astro';
+
+interface Props {
+  androidRelease?: {
+    version: string;
+    apkUrl: string;
+  };
+}
+
+const { androidRelease } = Astro.props;
+---
+
+<div class="hero-downloads" role="group" aria-label="Wallet downloads">
+  <DownloadWren label="Desktop downloads" />
+  {androidRelease && (
+    <div class="android-download">
+      <a class="button button-primary" href={androidRelease.apkUrl}>Download Android APK {androidRelease.version}</a>
+      <div class="download-help">
+        <a href="/docs/getting-started/android/">Android arm64 · Install and verify</a>
+      </div>
+    </div>
+  )}
+</div>

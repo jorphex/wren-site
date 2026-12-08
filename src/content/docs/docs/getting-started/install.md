@@ -1,8 +1,8 @@
 ---
-title: Install and start Wren
+title: Install and start Wren desktop
 description: Verify and install Wren on Linux x64, or evaluate Windows and macOS previews, then complete first launch and add a test account.
 sidebar:
-  label: Install and start Wren
+  label: Install Wren desktop
   order: 2
 ---
 

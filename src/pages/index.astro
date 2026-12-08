@@ -1,6 +1,13 @@
 ---
 import "../styles/landing.css";
 import DownloadWren from "../components/DownloadWren.astro";
+import HeroDownloads from "../components/HeroDownloads.astro";
+
+const androidVersion = "0.1.0";
+const androidRelease = {
+  version: androidVersion,
+  apkUrl: `https://github.com/jorphex/wren-mobile/releases/download/v${androidVersion}/Wren-${androidVersion}-android-arm64.apk`,
+};
 
 const repositories = [
   { label: "Wren", slug: "jorphex/wren" },
@@ -170,11 +177,10 @@ const hasCompleteLatestCommits = latestCommits.every(
             <h1 id="hero-title">wren</h1>
             <p class="tagline">An EVM wallet and signing firewall<br />for browsers and native apps.</p>
             <p class="status mono">
-              Releases: Linux/Windows x64 · macOS x64/arm64<br />
-              Planned: Android
+              Desktop: Linux/Windows x64 · macOS x64/arm64
             </p>
-            <div class="actions">
-              <DownloadWren />
+            <HeroDownloads androidRelease={androidRelease} />
+            <div class="actions hero-companions" role="group" aria-label="Desktop browser Companion">
               <a
                 class="button button-secondary"
                 href="https://chromewebstore.google.com/detail/wren-companion/ifimccfajfbgligbhcgfapdagpnfkbhn"
@@ -203,7 +209,7 @@ const hasCompleteLatestCommits = latestCommits.every(
           <figure class="wallet-preview">
             <img
               src="/assets/wren-transaction-review.png"
-              alt="Wren reviewing a contract call with estimated WETH and ETH changes, contract data, fees, and nonce controls."
+              alt="Wren desktop reviewing a contract call with estimated WETH and ETH changes, contract data, fees, and nonce controls."
               width="620"
               height="900"
             />
@@ -235,7 +241,7 @@ const hasCompleteLatestCommits = latestCommits.every(
           <div class="content evidence-grid">
             <div class="evidence-block">
               <h2>Same controls, every app</h2>
-              <p class="lede">Browser and native apps share one review model, with support for EIP-1193, EIP-712, and SIWE.</p>
+              <p class="lede">Browser and native apps share one desktop review model, with support for EIP-1193, EIP-712, and SIWE.</p>
               <a class="text-link" href="/docs/getting-started/companion/">Browser connection guide</a>
             </div>
 
@@ -274,7 +280,7 @@ const hasCompleteLatestCommits = latestCommits.every(
             <div class="get-started">
               <div>
                 <h2 id="start-title">Install Wren</h2>
-                <p>Wren is available as unsigned Linux x64 packages, an unsigned Windows x64 preview, and unnotarized macOS x64 and arm64 previews. Check platform, signer, and release limitations before installing.</p>
+                <p>Wren is available as unsigned Linux x64 packages, an unsigned Windows x64 preview, and unnotarized macOS x64 and arm64 previews. Check platform, signer, and release limitations before installing. For Android arm64, see the <a href="/docs/getting-started/android/">Android installation guide</a>.</p>
               </div>
               <div class="actions">
                 <DownloadWren />

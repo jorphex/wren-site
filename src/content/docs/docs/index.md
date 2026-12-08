@@ -6,13 +6,15 @@ sidebar:
   order: 1
 ---
 
-Wren is a desktop EVM wallet and signing firewall for browser dapps and native apps. It manages account permissions, network routes, request review, signing, and transaction submission.
+Wren desktop is an EVM wallet and signing firewall for browser dapps and native apps. It manages account permissions, network routes, request review, signing, and transaction submission.
 
 Wren Companion connects browser dapps to Wren on the same computer. Companion carries requests. It does not hold wallet keys or sign wallet requests.
 
+Wren Mobile is a separate Android wallet. It uses WalletConnect and does not pair, sync, or share profiles with desktop. Except for the [Android guide](/docs/getting-started/android/), these pages cover desktop and Companion.
+
 :::caution[Security status]
 
-Wren `0.1.16` and Companion `0.1.3` are published releases. Wren has no independent security audit. Linux x64 is the qualified desktop target. Windows x64 is an unsigned, unqualified preview. macOS x64 and arm64 are ad-hoc signed, unnotarized, and unqualified previews. Use test accounts with no valuable assets while you evaluate Wren.
+Wren desktop `0.1.16`, Wren Mobile `0.1.0` for Android arm64, and Companion `0.1.3` are published. Wren has no independent security audit. Linux x64 is the qualified desktop target. Windows x64 is an unsigned, unqualified preview. macOS x64 and arm64 are ad-hoc signed, unnotarized, and unqualified previews. Use test accounts with no valuable assets while you evaluate Wren.
 
 :::
 
@@ -21,7 +23,8 @@ Wren `0.1.16` and Companion `0.1.3` are published releases. Wren has no independ
 Choose a guide for your next task:
 
 - [Read the release notes](/docs/release-notes/) before an update.
-- [Install and start Wren](/docs/getting-started/install/). Verify the package before you run it.
+- [Install Wren on Android](/docs/getting-started/android/). iOS is not included in this release.
+- [Install Wren desktop](/docs/getting-started/install/). Verify the package before you run it.
 - [Complete Wren onboarding](/docs/getting-started/onboarding/) with a test or watch-only account.
 - [Install and pair Wren Companion](/docs/getting-started/companion/) for browser dapps. Compare the six-digit pairing code before you accept.
 - [Import a Frame profile](/docs/getting-started/install/#import-a-frame-profile) to copy an existing profile once. Wren does not read Frame's live profile by default.

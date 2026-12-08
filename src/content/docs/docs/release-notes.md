@@ -18,7 +18,7 @@ Before installation, verify the selected file against `SHA256SUMS` and the avail
 
 ## Current releases
 
-Wren `0.1.16` was released December 8, 2026. It replaces the earlier desktop releases listed below. Companion `0.1.3` was released October 1, 2026.
+Wren `0.1.16` was released December 8, 2026. It replaces the earlier desktop releases listed below. Wren Mobile `0.1.0` for Android was released December 8, 2026. Companion `0.1.3` was released October 1, 2026.
 
 Use Companion `0.1.3` with Wren `0.1.11` or a later compatible desktop build. Install the desktop update first. Companion `0.1.2` also works with Wren `0.1.16`.
 
@@ -35,6 +35,18 @@ Wren `0.1.16` improves notifications, Send, Sweep, and automatic token discovery
 The Linux x64 candidate at `4ac35327` passed automated unit tests, lint, security boundary checks, and renderer bundling. Installed-app upgrades and live Privacy Pools checks are pending.
 
 [Download Wren 0.1.16](https://github.com/jorphex/wren/releases/tag/v0.1.16).
+
+### Wren Mobile 0.1.0
+
+The first public Android release supports `arm64-v8a`. iOS is not included.
+
+- Adds local software and watch-only accounts, transaction and signature review, Send, Receive, Approvals, Activity, contacts, custom networks, and Yearn Earn flows.
+- Connects dapps through WalletConnect v2 with per-session account and chain permissions.
+- Uses Android Keystore and biometric or device unlock for local account protection.
+
+The candidate at `e541456` passed automated checks and physical-device tests for onboarding, account creation and import, Send, and WalletConnect signing. Wren Mobile has no independent security audit. Start with a small test account and back up the recovery phrase.
+
+Mobile and desktop run independently. They do not pair, sync, or share profiles. See [Install Wren on Android](/docs/getting-started/android/) for the APK and checksum instructions.
 
 ### Wren Companion 0.1.3
 
